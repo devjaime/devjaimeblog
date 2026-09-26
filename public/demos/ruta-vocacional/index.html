@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light">
+<title>Ruta · Explorador vocacional / Career explorer</title>
+<meta name="description" content="Explorador vocacional bilingüe con indicadores históricos de empleabilidad e ingresos de Chile y fuentes visibles. Bilingual career explorer with traceable data.">
+<link rel="stylesheet" href="../lupa-articulos/styles.css"><link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header><a class="brand" href="/">devjaime <span data-t="brand"></span></a><div class="language-bar"><span class="mode" data-t="mode"></span><nav aria-label="Idioma / Language"><button id="es" lang="es">ES</button><button id="en" lang="en">EN</button></nav></div></header>
+<main>
+<section class="hero"><div class="eyebrow" data-t="eyebrow"></div><h1><span data-t="headline"></span><br><em data-t="emphasis"></em></h1><p class="intro" data-t="intro"></p><div class="scope" data-t="scope"></div></section>
+<section class="search panel"><label for="interest" data-t="label"></label><textarea id="interest" rows="2" maxlength="1500"></textarea><div class="actions"><button id="explore" class="primary" data-t="explore"></button><button id="example" class="secondary" data-t="example"></button></div><p class="muted" data-t="local"></p><label for="career" data-t="catalogue"></label><select id="career"></select><p id="routing-message" role="status" aria-live="polite" class="muted"></p><div id="matches" class="actions"></div></section>
+<section id="result" hidden aria-live="polite">
+<div class="result-heading"><div class="eyebrow" data-t="result"></div><h2 id="career-name"></h2><p><span data-t="institution"></span>: <strong id="institution"></strong></p><span class="tag" data-t="historical"></span></div>
+<div class="numbers"><div class="panel number"><h3 data-t="employment"></h3><strong id="employment"></strong><p class="period" data-t="employmentPeriod"></p><p class="muted" data-t="employmentNote"></p></div><div class="panel number"><h3 data-t="salary"></h3><strong id="salary"></strong><p class="period" data-t="salaryPeriod"></p><p id="salary-note" class="muted"></p></div></div>
+<div class="source-card panel"><h3 data-t="sourceTitle"></h3><p data-t="sourcePeriod"></p><p id="accessed"></p><div class="source-links"><a id="source" target="_blank" rel="noopener noreferrer" data-t="sourceLink"></a><a href="https://www.mifuturo.cl/buscador-de-empleabilidad-e-ingresos/" target="_blank" rel="noopener noreferrer" data-t="currentLink"></a></div><p class="scope" data-t="warning"></p></div>
+<div class="next-grid"><section class="panel"><h3 data-t="experiment"></h3><p id="experiment"></p></section><section class="panel"><h3 data-t="checklist"></h3><ul id="questions"></ul></section></div>
+<div class="actions"><button id="export" class="primary" data-t="export"></button><a id="share" class="share" data-t="share"></a></div><p id="export-status" role="status" class="muted"></p>
+</section>
+<section class="method panel"><h2 data-t="methodTitle"></h2><p data-t="method"></p><p data-t="jev"></p><p data-t="languageNote"></p><div class="source-links"><a href="../lupa-articulos/index.html" data-t="other"></a><a href="/blog/2026-09-26-jev-typesafe-sdlc-equipos-desarrollo" data-t="article"></a></div></section>
+<noscript><p>Activa JavaScript para usar esta demo. Enable JavaScript to use this demo.</p></noscript>
+</main><footer><span data-t="footer"></span><span data-t="footerNote"></span></footer><script type="module" src="./app.js"></script>
+</body></html>

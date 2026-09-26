@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Lupa · Evidencia y calidad de artículos</title>
+  <meta name="description" content="PoC para revisar afirmaciones con evidencia y detectar señales editoriales de AI slop. Análisis local y transparente, sin atribuir autoría por IA.">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header><a class="brand" href="/">devjaime <span>/ laboratorio</span></a><span class="mode"><i></i> Local · sin API de IA</span></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">POC 01 / LECTURA CRÍTICA</div>
+      <h1>Menos ruido.<br><em>Más evidencia.</em></h1>
+      <p class="intro">Pon un artículo bajo la lupa. Examina lo que afirma, con qué lo respalda y qué frases necesitan una segunda lectura.</p>
+      <div class="scope"><strong>Dos preguntas distintas.</strong> La evidencia ayuda a revisar afirmaciones. Las señales de “AI slop” describen el texto, no quién lo escribió. Aquí no existe un “porcentaje escrito con IA”.</div>
+    </section>
+    <div class="workspace">
+      <section class="editor panel" aria-labelledby="input-heading">
+        <div class="section-top"><span class="step">01</span><h2 id="input-heading">El artículo</h2></div>
+        <label for="article">Pega texto en español</label>
+        <textarea id="article" rows="17" maxlength="40000" placeholder="Una afirmación puede sonar convincente y aun así necesitar evidencia…"></textarea>
+        <div class="input-meta"><span id="char-count">0 / 40.000 caracteres</span><span>No se envía a servidores</span></div>
+        <div class="actions"><button id="analyze" class="primary">Analizar artículo <span aria-hidden="true">↗</span></button><button id="example" class="secondary">Cargar ejemplo</button></div>
+        <p id="message" class="message" role="status" aria-live="polite">El análisis editorial es automático. La revisión factual requiere fuentes y tu criterio.</p>
+        <details><summary>Qué mide esta PoC</summary><p>Cuenta oraciones repetidas y localiza un pequeño catálogo de frases promocionales, de relleno y de certeza absoluta. Puede equivocarse y pasar por alto problemas. Una cita, una ironía o un texto técnico pueden activar una señal.</p><p>Propone hasta 12 fragmentos para revisión mediante separación de oraciones; no extrae exhaustivamente todos los hechos. Puedes excluir opiniones y reformular afirmaciones compuestas.</p><p>La demo no busca en Internet, no abre las URLs de evidencia y no llama a Jev. La fuente y su contexto los aporta quien revisa. La coincidencia literal no demuestra verdad.</p></details>
+      </section>
+      <section class="results" aria-labelledby="results-heading">
+        <div class="section-top"><span class="step">02</span><h2 id="results-heading">Lo que sabemos</h2></div>
+        <div id="empty" class="empty"><span aria-hidden="true">◎</span><h3>Primero, el texto.</h3><p>Carga el ejemplo para explorar un artículo con una exageración, una contradicción y una afirmación respaldada.</p></div>
+        <div id="report" hidden>
+          <div class="metrics">
+            <div class="metric"><span>Palabras</span><strong id="words">—</strong><small>Conteo por espacios</small></div>
+            <div class="metric"><span>Repetición literal</span><strong id="repetition">—</strong><small>Oraciones duplicadas / total</small></div>
+            <div class="metric"><span>Revisión documentada</span><strong id="coverage">—</strong><small id="coverage-detail">Sobre las afirmaciones incluidas</small></div>
+          </div>
+          <div class="panel signal-panel"><div class="section-top"><h3>Señales editoriales</h3><span class="tag">Reglas locales</span></div><p class="muted">Son pistas de revisión. No miden autoría, intención ni veracidad.</p><div id="signals"></div></div>
+          <div class="panel verdict-panel"><h3>Respaldo de afirmaciones</h3><p class="muted">Conclusiones de quien revisa frente a los fragmentos aportados. No es una probabilidad de verdad del artículo.</p><div id="verdict-counts" class="verdict-counts"></div><p id="sample-note" class="sample-note" hidden>Ejemplo preparado: las conclusiones ya están cargadas para mostrar el flujo. No son respuestas de Jev. Los pasajes son resúmenes de documentación consultada el 26/09/2026.</p></div>
+        </div>
+      </section>
+    </div>
+    <section id="evidence-section" hidden aria-labelledby="evidence-heading">
+      <div class="section-top evidence-title"><span class="step">03</span><h2 id="evidence-heading">Una afirmación. Su evidencia.</h2></div>
+      <p class="muted">Verifica autor, fecha y contexto de cada fuente. Un sitio que repite el artículo no constituye corroboración independiente. Los campos se conservan solo mientras esta página está abierta.</p>
+      <p id="candidate-note" class="muted"></p>
+      <div id="claims"></div>
+      <button id="add-claim" class="secondary">Añadir afirmación (máximo 20)</button>
+      <div class="export panel"><div><h3>Haz la revisión reproducible</h3><p>Descarga tus hallazgos o las preguntas listas para el endpoint de Jev. Exportar no ejecuta ni valida el modelo.</p></div><div class="actions"><button id="download-report" class="secondary">Descargar informe JSON</button><button id="download-jev" class="primary">Exportar consulta Jev</button></div></div>
+    </section>
+    <section class="method panel"><div class="eyebrow">DEL PROTOTIPO A LA MEDICIÓN</div><h2>Un porcentaje necesita una definición.</h2><p><strong>Cobertura de revisión</strong> = afirmaciones con conclusión y evidencia / afirmaciones incluidas. “Sin evidencia suficiente” cuenta como revisada, pero nunca como respaldada. Excluir una opinión cambia el denominador.</p><p><strong>Repetición literal</strong> = oraciones duplicadas después de la primera / total de oraciones. La normalización ignora mayúsculas, acentos y puntuación. No detecta paráfrasis.</p><p>Para una siguiente fase con Jev: reunir fuentes → adjudicar ejemplos con revisores → comparar sus etiquetas con Choice → medir precisión, recall, abstención y calibración. No basta con que una respuesta tenga confianza alta. No conectes una clave privada en el navegador.</p><div class="source-links"><a href="https://docs.typesafe.ai/cookbooks/citation_check" target="_blank" rel="noopener noreferrer">Patrón de revisión de citas de TypeSafe ↗</a><a href="https://www.nist.gov/publications/reducing-risks-posed-synthetic-content-overview-technical-approaches-digital-content" target="_blank" rel="noopener noreferrer">NIST: transparencia de contenido sintético ↗</a><a href="/blog/2026-09-26-jev-typesafe-sdlc-equipos-desarrollo">Leer el artículo sobre Jev y el SDLC ↗</a></div></section>
+  </main>
+  <footer>Lupa / PoC v1.0 <span>Sin cookies propias, sin almacenamiento del texto, sin resultados inventados.</span><a href="../ruta-vocacional/index.html">Ruta vocacional · ES / EN</a></footer>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

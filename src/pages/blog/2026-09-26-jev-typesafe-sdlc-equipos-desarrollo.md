@@ -27,6 +27,11 @@ Un equipo puede generar código más rápido y seguir esperando días por una re
 
 Este artículo reúne el anuncio, documentación, repositorios y estudios públicos consultados al **26 de septiembre de 2026**. Las capacidades se atribuyen a sus fuentes; el flujo para equipos es una propuesta de arquitectura. No ejecuté un benchmark de Jev ni una integración contra su API para este artículo. Los ejemplos y umbrales son ilustrativos, y no representan resultados medidos.
 
+**Prueba relacionada:** [Lupa: evidencia y calidad de artículos](/demos/lupa-articulos/index.html). Esta PoC pública permite pegar texto, detectar repetición y frases que merecen revisión, y documentar respaldo o contradicción por afirmación. Funciona localmente: no consulta Jev ni busca fuentes automáticamente. Incluye un ejemplo preparado y exporta las preguntas para una futura integración con su API. No estima un porcentaje de autoría por IA ni confunde estilo con veracidad.
+
+**Segunda demo pública:** [Ruta vocacional en español](/demos/ruta-vocacional/index.html?lang=es) y [Career explorer in English](/demos/ruta-vocacional/index.html?lang=en). Explora ocho carreras con empleabilidad e ingresos históricos de la UC de Chile, fuentes y limitaciones visibles. Los porcentajes describen cohortes; no predicen tu probabilidad personal de empleo. Esta PoC funciona localmente en el navegador y no ejecuta Jev.
+
+
 ## 1. Qué es Jev y qué cambia su interfaz
 
 TypeSafe presentó Jev el 15 de septiembre de 2026 como su primer modelo **System One**, inicialmente en acceso anticipado. El anuncio describe una arquitectura orientada a decisiones, evaluación paralela y un método de entrenamiento llamado **Reinforcement Learning for Calibrated Decisions, RLCD**. La empresa busca reducir el costo de insertar juicios semánticos dentro del software. [Fuente: anuncio de TypeSafe](https://typesafe.ai/blog/introducing-system-one-models-and-jev).
