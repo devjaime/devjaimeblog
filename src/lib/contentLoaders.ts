@@ -73,7 +73,10 @@ export const loadArticles = async () => {
   if (!_articlesPromise) {
     _articlesPromise = processContentInDir<ArticleFrontmatter, ArticleFrontmatter>("blog", mapArticle)
       .then((loaded) => {
-        _articlesCache = sortByTimestampDesc(loaded as ArticleRecord[]);
+        const published = (loaded as ArticleRecord[]).filter(
+          (article) => (article as { draft?: boolean }).draft !== true,
+        );
+        _articlesCache = sortByTimestampDesc(published);
         return _articlesCache;
       })
       .catch((error) => {
