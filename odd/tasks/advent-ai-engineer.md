@@ -1,0 +1,39 @@
+# Feature: advent-ai-engineer
+
+## Objective
+Prepare the "De 0 a AI Engineer" advent series (24 days) as reviewable drafts, plus an eye-catching, accessible advent calendar page in the blog.
+
+## Problem / why
+The author wants a technical advent series with a striking landing. The blog has no series concept and does not filter `draft: true` posts (they would show in the index, home and sitemap), so series drafts must stay unroutable until approved.
+
+## Scope (authorized)
+- Calendar page at `/adviento-ai-engineer`, `noindex`, excluded from sitemap, not in nav.
+- Editorial data in `src/data/adventAiEngineer.ts` (no dates).
+- Drafts outside `src/pages/` in `drafts/de-0-a-ai-engineer/`.
+- Defensive improvement: exclude `draft: true` articles from `loadArticles` listings.
+- No push, deploy, scheduling or publishing.
+
+## Constraints
+- Branch `feat/advent-ai-engineer` in worktree from `origin/main` (9874670). User's main checkout untouched.
+- TDD: project has no test runner (only `astro check` + `astro build`). Strict TDD cannot be applied without inventing a runner; functional checks = `npm run check`, `npm run build`, browser visual check.
+
+## Tasks
+- [x] T1 Editorial data file (inline)
+- [x] T2 Calendar page + draft filter + sitemap exclusion (delegated writer; parent fixed glow overflow, h2 contrast, scrollbar, 4 TS errors)
+- [x] T3 Drafts: editorial proposal, Day 1, series intro, glossary, continuation guide (inline)
+- [x] T4 Checks: astro check, build, visual verification in browser
+- [x] T5 Commits on feature branch: 9514b1e (page, data, filters) + this docs commit. Not pushed.
+
+## Acceptance criteria
+- Page renders 24 doors grouped by 4 phases, keyboard accessible, respects reduced motion, no claim that days are published.
+- No draft article is routable or listed.
+- `npm run check` and `npm run build` pass (or failures reported honestly).
+
+## Progress / evidence
+- T1 done.
+- Builds hang inside ~/Documents (iCloud Drive file provider). Checks run on a copy outside iCloud (`git archive origin/main` + changed files):
+  - `astro check`: 0 errors, 0 warnings, 14 hints.
+  - `astro build`: 394 pages, OK.
+  - `dist/adviento-ai-engineer/index.html` has `noindex, nofollow`; sitemap has 0 matches.
+  - Existing posts with `draft: true`: 0.
+- Browser: door flip, dialog, Esc and persistence verified at 777px width. Not verified: prefers-reduced-motion, mobile 375px, light theme.
