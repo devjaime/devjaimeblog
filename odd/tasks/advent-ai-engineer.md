@@ -42,3 +42,8 @@ The author wants a technical advent series with a striking landing. The blog has
 - Browser: door flip, dialog, Esc and persistence verified at 777px width. Not verified: prefers-reduced-motion, mobile 375px, light theme.
 - T6/T7: 21 extra source URLs fetched 2026-12-06 (all OK; docs.claude.com redirects to platform.claude.com, x.ai redirects to grok.com). `astro check` 0 errors; build OK; built HTML has `data-netlify="true"`, honeypot and form-name; noindex kept; sitemap 0 matches. Browser: day 1 dialog shows case, 2 sources, solved example; 24/24 completion enables download and draws diploma with name/date; subscribe shows error locally (expected: Netlify Forms only works when deployed).
 - Pending user decisions: Netlify Forms plan limits and notification email; confirm "devjaime_ai" identity wording.
+
+## Follow-up (branch feat/advent-nav, after #38 merged as eee4c9d)
+- [x] T8 Nav link "Adviento IA" / "AI Advent" (same route in both locales, like `cv`); header links nowrap and mobile breakpoint 760→900px so nine links fit. Verified at 777 (hamburger), 920 and 1280 (one line, no horizontal scroll).
+- [x] T9 Blog post 2026-12-06-calendario-adviento-de-0-a-ai-engineer with a 38 s captioned demo video (Playwright recording of the real page, H.264 1280×720, 2.0 MB) and poster. Build OK, check 0 errors, video loads in the post.
+- Production check: /adviento-ai-engineer → 301 to trailing slash → 200 with calendar, diploma and signup.
