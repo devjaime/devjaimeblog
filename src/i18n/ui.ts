@@ -7,7 +7,7 @@ export type Locale = keyof typeof languages;
 
 export const defaultLocale: Locale = "es";
 
-export const routeKeys = ["home", "about", "projects", "blog", "videos", "services", "contact", "cv"] as const;
+export const routeKeys = ["home", "about", "projects", "blog", "advent", "videos", "services", "contact", "cv"] as const;
 export type RouteKey = (typeof routeKeys)[number];
 
 export const routes: Record<Locale, Record<RouteKey, string>> = {
@@ -16,6 +16,7 @@ export const routes: Record<Locale, Record<RouteKey, string>> = {
     about: "/about",
     projects: "/projects",
     blog: "/blog",
+    advent: "/adviento-ai-engineer",
     videos: "/videos",
     services: "/services",
     contact: "/contact",
@@ -26,6 +27,7 @@ export const routes: Record<Locale, Record<RouteKey, string>> = {
     about: "/en/about",
     projects: "/en/projects",
     blog: "/en/blog",
+    advent: "/adviento-ai-engineer",
     videos: "/en/videos",
     services: "/en/services",
     contact: "/en/contact",
@@ -40,6 +42,7 @@ export const ui = {
       about: "Sobre mí",
       projects: "Proyectos",
       blog: "Blog",
+      advent: "Adviento IA",
       videos: "Videos",
       services: "Servicios",
       contact: "Contacto",
@@ -152,6 +155,7 @@ export const ui = {
       about: "About",
       projects: "Projects",
       blog: "Blog",
+      advent: "AI Advent",
       videos: "Videos",
       services: "Services",
       contact: "Contact",
