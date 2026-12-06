@@ -20,6 +20,6 @@ export default defineConfig({
       theme: "dracula",
     },
   },
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !page.includes("/adviento-ai-engineer") })],
   vite: {},
 });
