@@ -1,3 +1,5 @@
+import { EN_TRANSLATION } from "./adventAiEngineer.en";
+
 // Editorial plan for the "De 0 a AI Engineer" advent series.
 // Days are numbered without calendar dates on purpose: publication dates
 // have not been approved yet. Do not add dates or mark a day as published
@@ -42,6 +44,10 @@ interface AdventDayBase {
 
 export interface AdventDay extends AdventDayBase {
   caseStudy: string;
+  /** The concrete artifact of Agent Workflow Lab built that day. */
+  labPiece: string;
+  /** Short, actionable steps to solve the challenge and produce the deliverable. */
+  howTo: string[];
   sources: AdventSource[];
   solvedExample?: AdventSolvedExample;
 }
@@ -372,6 +378,225 @@ const DETAILS: Record<number, Pick<AdventDay, "caseStudy" | "sources">> = {
   24: { caseStudy: "Juntamos todo en Agent Workflow Lab: una tarea con criterios, contexto recuperado, herramientas limitadas, ejecución controlada, pruebas y un informe con evidencia que una persona revisa antes de cualquier acción externa.", sources: [SRC.harnesses, SRC.evals, SRC.buildingAgents] },
 };
 
+const LAB: Record<number, Pick<AdventDay, "labPiece" | "howTo">> = {
+  1: {
+    labPiece: "Un mapa del caso de uso (use-case.md): entradas, contexto, modelo, herramientas y resultado del flujo que automatizará el lab. Todos los días siguientes parten de este mapa.",
+    howTo: [
+      "Elige un caso de uso concreto y descríbelo en una frase.",
+      "Lista sus entradas, el contexto o los datos, el modelo, las herramientas y el resultado esperado.",
+      "Anota quién revisa el resultado y qué pasa si el sistema falla.",
+      "Guarda el diagrama o la lista como use-case.md y comprueba que cada componente aparece una sola vez.",
+    ],
+  },
+  2: {
+    labPiece: "Un registro de pruebas de prompts (prompt-log.md) con instrucción, tamaño del contexto y lo observado. El lab lo reutiliza para depurar por qué cambia una respuesta.",
+    howTo: [
+      "Elige un problema y escribe dos instrucciones distintas para resolverlo.",
+      "Ejecútalas con un modelo local o gratuito, o con respuestas de ejemplo que marques como tales.",
+      "Anota para cada una qué recibió el modelo, su largo aproximado y qué devolvió.",
+      "Describe solo las diferencias observadas, sin explicar causas que no mediste, y guarda el registro.",
+    ],
+  },
+  3: {
+    labPiece: "Una ficha de criterios de modelo (capacidad, contexto, latencia, costo) y el modelo que usará el agente del lab. Así el lab declara qué modelo emplea y por qué.",
+    howTo: [
+      "Define la tarea y qué necesita del modelo: capacidad, contexto, latencia y costo.",
+      "Elige dos modelos y copia sus datos de la documentación vigente, con fecha; si no, usa datos hipotéticos marcados.",
+      "Compara ambos con tus criterios y decide cuál usarías para esta tarea.",
+      "Guarda la tabla con la fuente de cada dato y verifica que no hay cifras sin respaldo.",
+    ],
+  },
+  4: {
+    labPiece: "El esquema JSON de la tarea (título, criterios, prioridad) con su validador. Es el contrato con el que el lab recibe y verifica la tarea.",
+    howTo: [
+      "Escribe un JSON Schema con título, criterios y prioridad, e indica cuáles campos son obligatorios.",
+      "Prepara un ejemplo válido y varios inválidos: campo faltante, tipo incorrecto, prioridad desconocida.",
+      "Valida todos los ejemplos con un validador de JSON Schema y revisa que los inválidos fallen.",
+      "Documenta cada caso de error con su mensaje y guarda esquema, ejemplos y resultados.",
+    ],
+  },
+  5: {
+    labPiece: "Una plantilla de contexto que separa instrucciones, contexto y evidencia sobre el repositorio de ejemplo. El lab la usa para armar lo que el agente ve en cada ejecución.",
+    howTo: [
+      "Elige una pregunta sobre un repositorio de ejemplo, como dónde se valida el login.",
+      "Arma un contexto amplio con muchos archivos y otro acotado con solo los relevantes.",
+      "En cada uno, separa con títulos las instrucciones, el contexto y la evidencia.",
+      "Compara qué información aporta cada contexto, cuál distrae y qué límites tiene; guarda la comparación.",
+    ],
+  },
+  6: {
+    labPiece: "Un índice semántico mínimo, o su pseudocódigo, sobre los documentos del repositorio de ejemplo. El lab lo usa para encontrar el contexto relevante de una tarea.",
+    howTo: [
+      "Escribe de 5 a 10 documentos cortos, incluido uno que diga lo mismo con otras palabras.",
+      "Redacta una consulta y descríbela en pseudocódigo o con un modelo de embeddings local.",
+      "Compara la similitud de la consulta con cada documento y ordena los resultados.",
+      "Anota un caso donde la similitud engaña y guarda documentos, consulta y explicación.",
+    ],
+  },
+  7: {
+    labPiece: "Un recuperador con citas, que responde con referencias a los documentos y reconoce cuándo no hay información suficiente. El lab lo usa para fundamentar el contexto del agente.",
+    howTo: [
+      "Reúne de 3 a 5 documentos de ejemplo y divídelos en fragmentos con un identificador.",
+      "Implementa o bosqueja una búsqueda que devuelva los fragmentos más relevantes.",
+      "Haz que la respuesta cite el identificador de cada fragmento que usó.",
+      "Prueba una pregunta que los documentos no responden y verifica que el sistema lo diga; guarda ambos casos.",
+    ],
+  },
+  8: {
+    labPiece: "El conjunto de evaluación del lab: 10 casos con entrada, expectativa y criterio de aprobación. Es la vara con la que se mide cada cambio de prompt o modelo.",
+    howTo: [
+      "Escribe 10 preguntas sobre tu repositorio de ejemplo, incluidas algunas sin respuesta posible.",
+      "Para cada una, anota la respuesta esperada y la regla que decide si aprueba.",
+      "Guárdalas en un archivo con campos fijos: entrada, expectativa y criterio.",
+      "Revisa que cada caso sea verificable sin interpretación y conserva el archivo como evidencia.",
+    ],
+  },
+  9: {
+    labPiece: "Un evaluador mixto: checks en código, revisión humana y, si quieres, un modelo juez, con un informe que separa lo medido de lo opinado. El lab lo usa para decidir si una ejecución aprueba.",
+    howTo: [
+      "Toma los casos del día 8 y marca cuáles se pueden verificar con código.",
+      "Escribe checks automáticos para esos casos, por ejemplo que exista un campo o una ruta.",
+      "Revisa a mano los demás con una lista de criterios; si usas un modelo juez, registra su instrucción.",
+      "Escribe el informe con dos secciones, medido y opinado, y guarda los resultados de cada caso.",
+    ],
+  },
+  10: {
+    labPiece: "La especificación de una herramienta de solo lectura (repo_status): esquema de entrada, salida, errores y permisos. Es la primera herramienta que el agente del lab puede llamar.",
+    howTo: [
+      "Define qué debe devolver: rama actual y archivos modificados del repositorio.",
+      "Escribe el esquema de entrada y de salida, con tipos y campos obligatorios.",
+      "Define los errores posibles, como repositorio inexistente, y los permisos: solo lectura.",
+      "Escribe un ejemplo de llamada y respuesta, y verifica que ninguna ruta de la herramienta escribe.",
+    ],
+  },
+  11: {
+    labPiece: "Un servidor MCP mínimo de solo lectura, o su bosquejo, que expone repo_status. El lab consume sus herramientas a través de ese protocolo.",
+    howTo: [
+      "Lee la documentación vigente de MCP y elige un SDK, o bosqueja la estructura sin código.",
+      "Expón la herramienta de lectura del día 10 con su nombre, descripción y esquema.",
+      "Documenta una llamada de ejemplo con su respuesta y las restricciones del servidor.",
+      "Prueba con un cliente compatible, o marca el ejemplo como no ejecutado, y guarda el resultado.",
+    ],
+  },
+  12: {
+    labPiece: "La herramienta endurecida: validación de entrada, timeout, errores útiles e idempotencia. El lab depende de ella para que un fallo no rompa el loop del agente.",
+    howTo: [
+      "Enumera cómo puede fallar la herramienta: ruta inexistente, entrada inválida, demora, doble llamada.",
+      "Agrega validación de entrada y un timeout, con mensajes de error que el modelo pueda usar.",
+      "Verifica que llamarla dos veces con la misma entrada da el mismo resultado.",
+      "Escribe una prueba con entrada inválida y guarda el mensaje de error obtenido.",
+    ],
+  },
+  13: {
+    labPiece: "Una tabla de trade-offs que decide qué partes del lab son flujo fijo y cuáles dejan decisiones al modelo. Es la decisión de arquitectura del lab.",
+    howTo: [
+      "Elige un problema, por ejemplo revisar un pull request, y descríbelo en una frase.",
+      "Diseña un flujo fijo con pasos ordenados y una alternativa donde el modelo decide los pasos.",
+      "Compara ambos en una tabla de costo, control, riesgo y facilidad de probar.",
+      "Concluye cuál usarías para cada parte del lab y guarda la tabla con tu justificación.",
+    ],
+  },
+  14: {
+    labPiece: "El loop del agente en pseudocódigo, con tope de iteraciones, presupuesto y estados de éxito, fallo, bloqueo y revisión. Es el motor del lab.",
+    howTo: [
+      "Escribe el ciclo planificar, actuar, observar y verificar en pseudocódigo.",
+      "Agrega un máximo de iteraciones y un presupuesto, por ejemplo de llamadas o tokens.",
+      "Define las condiciones de salida: éxito, fallo, bloqueo y paso a revisión humana.",
+      "Recorre el pseudocódigo con un caso de ejemplo y comprueba que siempre termina.",
+    ],
+  },
+  15: {
+    labPiece: "Un archivo de instrucciones del proyecto y el diff con resultados de pruebas de una funcionalidad pequeña hecha con un agente de código. Es la tarea de muestra que ejecutará el lab.",
+    howTo: [
+      "Elige un repositorio de ejemplo con pruebas y escribe sus instrucciones de proyecto.",
+      "Pide al agente de código una funcionalidad pequeña con criterios de aceptación claros.",
+      "Ejecuta las pruebas del repositorio tú mismo y registra el resultado real.",
+      "Guarda el diff y la salida de las pruebas; si no ejecutaste nada, marca el resultado como guía.",
+    ],
+  },
+  16: {
+    labPiece: "La definición de un agente revisor de solo lectura, con permisos explícitos. El lab lo usa como paso de revisión que no puede modificar el código.",
+    howTo: [
+      "Consulta la sintaxis vigente de agentes y permisos de OpenCode.",
+      "Define un revisor que pueda leer y comentar, con la edición de archivos denegada.",
+      "Pídele revisar un cambio de ejemplo y exige que cite las líneas o archivos que respaldan cada comentario.",
+      "Verifica que no modificó nada, por ejemplo con el estado de git, y guarda la revisión y los permisos.",
+    ],
+  },
+  17: {
+    labPiece: "Un archivo de progreso (objetivo, decisiones, pruebas, pendientes) que el lab lee y actualiza entre sesiones.",
+    howTo: [
+      "Crea progress.md con las secciones objetivo, decisiones, pruebas y pendientes.",
+      "Completa el archivo con el estado real de una tarea a medio hacer.",
+      "Marca qué información caduca, como un resultado de pruebas, y cuándo revisarla.",
+      "Abre una sesión nueva solo con ese archivo y comprueba que puede decir cuál es el siguiente paso.",
+    ],
+  },
+  18: {
+    labPiece: "El diseño de dos roles, implementador y revisor, con entradas, salidas y límites. Con él el lab decide si separa los roles o usa un único agente.",
+    howTo: [
+      "Define el rol del implementador y el del revisor, con lo que recibe y entrega cada uno.",
+      "Escribe los límites de cada rol: qué puede leer, editar y ejecutar.",
+      "Describe cómo harías la misma tarea con un único agente.",
+      "Compara costo y coordinación de ambas opciones sin asumir mejores resultados, y guarda la justificación.",
+    ],
+  },
+  19: {
+    labPiece: "Una política de seguridad del lab: contenido externo como dato no confiable, permisos mínimos y manejo de secretos, probada con un caso ficticio. Define los límites del agente.",
+    howTo: [
+      "Solo en un entorno de prueba propio, agrega un documento con una instrucción adversarial ficticia.",
+      "Ejecuta el flujo sobre ese documento y observa si el agente trata la instrucción como dato.",
+      "Revisa permisos y secretos: qué acceso tiene el agente y qué no debería tener.",
+      "Documenta el comportamiento observado y los límites de la prueba, y guarda las notas.",
+    ],
+  },
+  20: {
+    labPiece: "Un registro de trazas por paso (tiempo, tokens, herramienta, error). El lab lo escribe en cada ejecución para investigar fallos y costos.",
+    howTo: [
+      "Define los campos de cada paso: hora, duración, tokens, herramienta y error.",
+      "Registra una ejecución de ejemplo, con datos reales o simulados identificados como tales.",
+      "Provoca o simula un fallo y registra también ese paso.",
+      "Comprueba que con solo la traza puedes explicar qué falló y dónde; guárdala.",
+    ],
+  },
+  21: {
+    labPiece: "Una ficha de viabilidad local frente a API para la tarea del lab, con lo medido y lo estimado por separado. Define qué modelo puede ejecutar el lab.",
+    howTo: [
+      "Elige una tarea concreta, como clasificar issues, y define cómo juzgarás el resultado.",
+      "Prueba un modelo local y uno por API con las mismas entradas, o márcalos como no probados.",
+      "Anota memoria, velocidad y calidad observadas, separadas de lo que solo estimas.",
+      "Guarda la tabla de requisitos y resultados indicando qué se midió y qué es estimación.",
+    ],
+  },
+  22: {
+    labPiece: "Una nota de arquitectura de un agente abierto con las ideas de memoria, herramientas y skills que podrías reutilizar. Aporta decisiones de diseño al lab.",
+    howTo: [
+      "Lee la documentación del proyecto y anota cómo organiza memoria, herramientas y skills.",
+      "Si es viable, prueba una tarea simple y registra lo que ocurrió.",
+      "Separa lo que el proyecto afirma de lo que comprobaste tú.",
+      "Cita las fuentes, escribe las limitaciones y guarda la nota.",
+    ],
+  },
+  23: {
+    labPiece: "Una especificación de encargo y una rúbrica de revisión para trabajo delegado a un agente continuo. El lab las reutiliza como formato del encargo y criterios de la revisión humana.",
+    howTo: [
+      "Elige un tema técnico a investigar y define la pregunta del encargo.",
+      "Escribe el encargo: alcance, fuentes aceptadas, formato del borrador y qué no debe hacer el agente.",
+      "Crea una rúbrica para revisar la entrega, por ejemplo fuentes citadas y afirmaciones respaldadas.",
+      "Verifica que el encargo se entiende sin contexto extra y guarda ambos documentos, sin simular una ejecución.",
+    ],
+  },
+  24: {
+    labPiece: "La integración del lab: demo mínima, README y lista de decisiones que conectan tarea, contexto, herramientas, loop con límites, pruebas, trazas y evidencia para revisión humana.",
+    howTo: [
+      "Reúne las piezas de los días anteriores y define una tarea con sus criterios para el repositorio de ejemplo.",
+      "Conecta contexto, herramientas de lectura, loop con límites y pruebas en un flujo reproducible, o diséñalo como no ejecutado.",
+      "Escribe el README con cómo reproducirlo, los límites y la lista de decisiones.",
+      "Ejecuta o recorre la demo y guarda trazas y resultados de pruebas como evidencia para la revisión humana.",
+    ],
+  },
+};
+
 const DAY_ONE_SOLVED: AdventSolvedExample = {
   author: "devjaime_ai",
   disclosure:
@@ -396,5 +621,81 @@ const DAY_ONE_SOLVED: AdventSolvedExample = {
 export const ADVENT_DAYS: AdventDay[] = BASE_DAYS.map((day) => {
   const details = DETAILS[day.day];
   if (!details) throw new Error(`Missing case and sources for day ${day.day}`);
-  return { ...day, ...details, ...(day.day === 1 ? { solvedExample: DAY_ONE_SOLVED } : {}) };
+  const lab = LAB[day.day];
+  if (!lab) throw new Error(`Missing lab piece and how-to for day ${day.day}`);
+  return { ...day, ...details, ...lab, ...(day.day === 1 ? { solvedExample: DAY_ONE_SOLVED } : {}) };
 });
+
+// ---------------------------------------------------------------------------
+// Localized content. Spanish is the source of truth; English overrides text
+// fields only. Day numbers, phases, statuses and source URLs are shared.
+// ---------------------------------------------------------------------------
+
+export type AdventLocale = "es" | "en";
+
+export interface AdventSeries {
+  title: string;
+  subtitle: string;
+  project: string;
+  pitch: string;
+  flow: readonly string[];
+}
+
+export interface AdventContent {
+  lang: AdventLocale;
+  series: AdventSeries;
+  phases: AdventPhase[];
+  days: AdventDay[];
+  sourcesCheckedAt: string;
+}
+
+export interface AdventDayTranslation {
+  title: string;
+  objective: string;
+  challenge: string;
+  deliverable: string;
+  caseStudy: string;
+  labPiece: string;
+  howTo: string[];
+}
+
+export interface AdventTranslation {
+  series: AdventSeries;
+  phases: Record<AdventPhaseId, Pick<AdventPhase, "label" | "range" | "summary">>;
+  days: Record<number, AdventDayTranslation>;
+  sources: Record<string, Pick<AdventSource, "label" | "note">>;
+  solvedExample: Omit<AdventSolvedExample, "author">;
+  sourcesCheckedAt: string;
+}
+
+const ES_CONTENT: AdventContent = {
+  lang: "es",
+  series: ADVENT_SERIES,
+  phases: ADVENT_PHASES,
+  days: ADVENT_DAYS,
+  sourcesCheckedAt: ADVENT_SOURCES_CHECKED_AT,
+};
+
+const translate = (t: AdventTranslation): AdventContent => ({
+  lang: "en",
+  series: t.series,
+  phases: ADVENT_PHASES.map((p) => ({ ...p, ...t.phases[p.id] })),
+  days: ADVENT_DAYS.map((d) => {
+    const tr = t.days[d.day];
+    if (!tr) throw new Error(`Missing English translation for day ${d.day}`);
+    return {
+      ...d,
+      ...tr,
+      sources: d.sources.map((s) => {
+        const override = t.sources[s.url];
+        if (!override) throw new Error(`Missing English source label for ${s.url}`);
+        return { url: s.url, ...override };
+      }),
+      ...(d.solvedExample ? { solvedExample: { author: d.solvedExample.author, ...t.solvedExample } } : {}),
+    };
+  }),
+  sourcesCheckedAt: t.sourcesCheckedAt,
+});
+
+export const getAdventContent = (lang: AdventLocale): AdventContent =>
+  lang === "en" ? translate(EN_TRANSLATION) : ES_CONTENT;
