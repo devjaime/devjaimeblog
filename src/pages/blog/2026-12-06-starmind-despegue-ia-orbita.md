@@ -21,7 +21,7 @@ source: hybrid
 reviewStatus: published
 ---
 
-<link rel="stylesheet" href="/styles/starmind-despegue.css" />
+<link rel="stylesheet" href="/styles/starmind-despegue.css?v=2" />
 
 La conversación sobre inteligencia artificial pasó años hablando de modelos, después de chips y ahora habla de **energía**. Entrenar e inferir a gran escala requiere gigawatts, terrenos, permisos, agua y refrigeración. SpaceX y Tesla propusieron trasladar parte de ese problema fuera del planeta: satélites con cómputo de IA alimentados por el Sol y una fábrica de chips para abastecerlos.
 
@@ -192,17 +192,41 @@ Terafab nombra tres familias: **AI5** para la conducción autónoma y Optimus, *
 
 ## Lo que construí para entender el plan
 
-Para entender Starmind dibujé una figura interactiva: la anatomía del satélite AI1 con sus alas solares, el módulo de cómputo, el radiador y los enlaces ópticos, más un globo 3D con las seis familias de órbita de la solicitud ante la FCC. Puedes seleccionar cada parte, cambiar el escenario de escala y filtrar órbitas. Funciona sin conexión e incluye Three.js.
+Para entender Starmind dibujé una figura interactiva: la anatomía del satélite AI1 con sus alas solares, el módulo de cómputo, el radiador y los enlaces ópticos, más un globo 3D con las seis familias de órbita de la solicitud ante la FCC. Puedes seleccionar cada parte, cambiar el escenario de escala y filtrar órbitas. Se abre en otra pestaña para aprovechar la pantalla completa; funciona sin conexión e incluye Three.js.
 
 <div class="sm" aria-label="Figura interactiva de Starmind AI1">
 <section class="sm-figure">
 <div class="sm-inner">
 <span class="sm-eyebrow" data-sm-reveal>Anatomía · Starmind AI1</span>
 <h2 class="sm-h2" data-sm-reveal style="margin-top:.8rem;max-width:20ch">Energía, cómputo, calor y un cinturón de órbitas</h2>
-<div class="sm-frame" data-sm-reveal>
-<div class="sm-frame-bar"><span>starmind-ai1 · modelo educativo</span><a href="/demos/starmind-ai1/index.html" target="_blank" rel="noopener">Abrir a pantalla completa ↗</a></div>
-<iframe src="/demos/starmind-ai1/index.html" title="Figura interactiva: anatomía de Starmind AI1 y cinturón orbital" loading="lazy"></iframe>
+<a class="sm-launch" data-sm-reveal href="/demos/starmind-ai1/index.html" target="_blank" rel="noopener">
+<div class="sm-launch-visual" aria-hidden="true">
+<span class="sm-launch-ring" style="--s:62%;--t:26s"></span>
+<span class="sm-launch-ring" style="--s:82%;--t:38s;rotate:60deg"></span>
+<span class="sm-launch-ring" style="--s:100%;--t:52s;rotate:150deg"></span>
+<span class="sm-launch-globe"></span>
+<svg class="sm-launch-sat" viewBox="0 0 600 200" fill="none">
+<g stroke="rgba(190,220,240,.6)" stroke-width="2">
+<rect x="10" y="70" width="240" height="60" fill="rgba(30,60,95,.8)"/>
+<rect x="350" y="70" width="240" height="60" fill="rgba(30,60,95,.8)"/>
+<path d="M70 70v60M130 70v60M190 70v60M410 70v60M470 70v60M530 70v60M10 100h240M350 100h240"/>
+<path d="M250 100h40M310 100h40" stroke="rgba(220,230,240,.85)"/>
+<rect x="290" y="60" width="20" height="80" fill="#cfd8e0"/>
+<rect x="294" y="140" width="12" height="56" fill="rgba(220,230,240,.4)"/>
+</g>
+</svg>
 </div>
+<div class="sm-launch-copy">
+<span class="sm-eyebrow">Figura interactiva · modelo educativo</span>
+<strong>Explora Starmind AI1 y su cinturón orbital</strong>
+<ul>
+<li>Selecciona alas solares, módulo de cómputo, radiador y enlaces ópticos.</li>
+<li>Gira un globo 3D con las seis familias de órbita de la solicitud ante la FCC.</li>
+<li>Compara escenarios de 10 mil, 1 millón y 3 millones de satélites.</li>
+</ul>
+<span class="sm-launch-cta">Abrir la figura en otra pestaña ↗</span>
+</div>
+</a>
 </div>
 </section>
 <section class="sm-orbit" aria-hidden="true">
