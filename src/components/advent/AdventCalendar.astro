@@ -31,7 +31,7 @@ const clientData = {
   pageUrl: ui.pageUrl,
   ui: ui.client,
   phases: Object.fromEntries(
-    phaseList.map((p) => [p.id, { label: p.label, range: p.range, connection: ui.phaseConnection[p.id] }]),
+    phaseList.map((p) => [p.id, { label: p.label, range: p.range }]),
   ),
   days: days.map((d) => ({ ...d, statusLabel: ui.status[d.status] })),
 };
@@ -259,6 +259,10 @@ const clientData = {
           <div>
             <dt>{ui.dialog.connection}</dt>
             <dd data-detail-connection></dd>
+          </div>
+          <div>
+            <dt>{ui.dialog.howTo}</dt>
+            <dd><ol class="detail-steps" data-detail-howto></ol></dd>
           </div>
         </dl>
 
@@ -556,6 +560,8 @@ const clientData = {
   .detail-list { margin: 0; display: grid; gap: 0.9rem; }
   .detail-list dt { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink, var(--ink-blue)); }
   .detail-list dd { margin: 0.2rem 0 0; line-height: 1.55; color: var(--on-surface, #171717); }
+  .detail-steps { margin: 0; padding-left: 1.4rem; display: grid; gap: 0.35rem; list-style: decimal; }
+  .detail-steps li::marker { color: var(--ink, var(--accent)); font-weight: 700; }
   .detail-nav { display: flex; justify-content: space-between; gap: 0.75rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--surface-stroke, #e3e0d4); }
   .nav-btn {
     cursor: pointer; font: inherit; font-size: 0.9rem; font-weight: 600; padding: 0.55rem 0.9rem; border-radius: 0.6rem;
@@ -692,6 +698,8 @@ const clientData = {
     status: "draft" | "planned";
     statusLabel: string;
     caseStudy: string;
+    labPiece: string;
+    howTo: string[];
     sources: { label: string; url: string; note?: string }[];
     solvedExample?: unknown;
   };
@@ -699,7 +707,7 @@ const clientData = {
     total: number;
     pageUrl: string;
     ui: AdventUi["client"];
-    phases: Record<string, { label: string; range: string; connection: string }>;
+    phases: Record<string, { label: string; range: string }>;
     days: AdventDayData[];
   };
 
@@ -784,7 +792,14 @@ const clientData = {
       q("[data-detail-objective]").textContent = d.objective;
       q("[data-detail-challenge]").textContent = d.challenge;
       q("[data-detail-deliverable]").textContent = d.deliverable;
-      q("[data-detail-connection]").textContent = phase.connection;
+      q("[data-detail-connection]").textContent = d.labPiece;
+      q("[data-detail-howto]").replaceChildren(
+        ...d.howTo.map((step) => {
+          const li = document.createElement("li");
+          li.textContent = step;
+          return li;
+        }),
+      );
       q("[data-detail-case]").textContent = d.caseStudy;
       const list = q("[data-detail-sources]");
       list.replaceChildren(

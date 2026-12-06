@@ -1,6 +1,6 @@
 // UI copy for the advent calendar. Placeholders like {n} are filled with fmt(),
 // both at build time and in the client script.
-import type { AdventLocale, AdventPhaseId } from "../../data/adventAiEngineer";
+import type { AdventLocale } from "../../data/adventAiEngineer";
 
 export const fmt = (template: string, values: Record<string, string | number>) =>
   template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
@@ -9,7 +9,6 @@ export interface AdventUi {
   meta: { title: string; description: string };
   pageUrl: string;
   status: { draft: string; planned: string };
-  phaseConnection: Record<AdventPhaseId, string>;
   hero: { pill: string; progressGroup: string; draftsReady: string; draftsLabel: string; nothingPublished: string; flowTitle: string };
   calendar: {
     title: string;
@@ -59,6 +58,7 @@ export interface AdventUi {
     challenge: string;
     deliverable: string;
     connection: string;
+    howTo: string;
     sources: string;
     sourcesChecked: string;
     solvedBy: string;
@@ -107,16 +107,6 @@ export const ADVENT_UI: Record<AdventLocale, AdventUi> = {
     },
     pageUrl: "https://jaimehernandez.dev/adviento-ai-engineer",
     status: { draft: "Borrador", planned: "Planificado" },
-    phaseConnection: {
-      fundamentos:
-        "Aporta la base de Agent Workflow Lab: cómo definir la tarea, qué contexto recibe el modelo y cómo se estructura su salida.",
-      datos:
-        "Aporta la capa de evidencia de Agent Workflow Lab: recuperación de información, evaluación de respuestas y herramientas conectadas de forma segura.",
-      agentes:
-        "Aporta el motor de Agent Workflow Lab: el loop del agente, su harness, la memoria y la delegación con límites y verificación.",
-      operacion:
-        "Aporta la operación de Agent Workflow Lab: seguridad, observabilidad, costos y el cierre del proyecto con revisión humana.",
-    },
     hero: {
       pill: "Serie en preparación · borradores en revisión",
       progressGroup: "Avance de borradores",
@@ -174,7 +164,8 @@ export const ADVENT_UI: Record<AdventLocale, AdventUi> = {
       objective: "Objetivo",
       challenge: "Desafío",
       deliverable: "Entregable / evidencia",
-      connection: "Conexión con Agent Workflow Lab",
+      connection: "Qué construyes para Agent Workflow Lab",
+      howTo: "Cómo resolverlo",
       sources: "Fuentes oficiales",
       sourcesChecked: "Enlaces verificados el {date}.",
       solvedBy: "Ejemplo resuelto por",
@@ -220,16 +211,6 @@ export const ADVENT_UI: Record<AdventLocale, AdventUi> = {
     },
     pageUrl: "https://jaimehernandez.dev/en/advent-ai-engineer",
     status: { draft: "Draft", planned: "Planned" },
-    phaseConnection: {
-      fundamentos:
-        "Lays the groundwork for Agent Workflow Lab: how to define the task, what context the model gets and how its output is structured.",
-      datos:
-        "Adds Agent Workflow Lab's evidence layer: information retrieval, answer evaluation and safely connected tools.",
-      agentes:
-        "Builds Agent Workflow Lab's engine: the agent loop, its harness, memory and delegation with limits and verification.",
-      operacion:
-        "Covers how Agent Workflow Lab runs: security, observability, costs and closing the project with human review.",
-    },
     hero: {
       pill: "Series in progress · drafts under review",
       progressGroup: "Draft progress",
@@ -287,7 +268,8 @@ export const ADVENT_UI: Record<AdventLocale, AdventUi> = {
       objective: "Goal",
       challenge: "Challenge",
       deliverable: "Deliverable / evidence",
-      connection: "How it feeds Agent Workflow Lab",
+      connection: "What you build for Agent Workflow Lab",
+      howTo: "How to solve it",
       sources: "Official sources",
       sourcesChecked: "Links checked on {date}.",
       solvedBy: "Example solved by",
