@@ -1,6 +1,19 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { ADVENT_DAYS, ADVENT_PHASES, ADVENT_SERIES, type AdventPhaseId } from "../data/adventAiEngineer";
+import {
+  ADVENT_DAYS,
+  ADVENT_PHASES,
+  ADVENT_SERIES,
+  ADVENT_SOURCES_CHECKED_AT,
+  type AdventPhaseId,
+} from "../data/adventAiEngineer";
+
+// Netlify Forms only detects forms in prerendered HTML.
+export const prerender = true;
+
+const SUBSCRIBE_FORM_NAME = "advent-ai-engineer-subscribe";
+const solvedDay = ADVENT_DAYS.find((d) => d.solvedExample);
+const solved = solvedDay?.solvedExample;
 
 const STATUS_LABEL = { draft: "Borrador", planned: "Planificado" } as const;
 
@@ -95,6 +108,7 @@ const clientData = {
         </div>
         <div class="calendar-tools">
           <p class="opened-count" aria-live="polite"><span data-opened-count>0</span> de {total} puertas abiertas</p>
+          <p class="opened-count" aria-live="polite"><span data-completed-count>0</span> de {total} desafíos completados</p>
           <button type="button" class="btn-reset" data-reset>Reiniciar calendario</button>
         </div>
       </div>
@@ -146,6 +160,81 @@ const clientData = {
       ))}
     </section>
 
+    <section class="diploma" aria-labelledby="diploma-title" data-diploma>
+      <div class="diploma-inner">
+        <div class="diploma-copy">
+          <p class="eyebrow">Al finalizar</p>
+          <h2 id="diploma-title">Tu diploma para compartir</h2>
+          <p>
+            Marca cada desafío como completado desde su puerta. Cuando completes los {total}, podrás descargar un diploma
+            con tu nombre para compartirlo en LinkedIn, X u otras redes.
+          </p>
+          <div class="progress diploma-progress">
+            <div class="progress-head">
+              <strong><span data-diploma-done>0</span> de {total} desafíos completados</strong>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax={total} aria-valuenow="0" aria-label="Desafíos completados" data-diploma-bar>
+              <span class="progress-fill" data-diploma-fill style="width:0%"></span>
+            </div>
+          </div>
+          <form class="diploma-form" data-diploma-form>
+            <label for="diploma-name">Nombre que aparecerá en el diploma</label>
+            <input id="diploma-name" name="name" type="text" maxlength="48" autocomplete="name" required placeholder="Tu nombre" data-diploma-name />
+            <div class="diploma-actions">
+              <button type="submit" class="btn-primary" data-diploma-download disabled>Descargar diploma (PNG)</button>
+              <button type="button" class="btn-ghost" data-diploma-share hidden>Compartir imagen</button>
+            </div>
+            <p class="diploma-share-links">
+              Compartir la serie:
+              <a data-share-linkedin target="_blank" rel="noopener noreferrer" href="#">LinkedIn</a> ·
+              <a data-share-x target="_blank" rel="noopener noreferrer" href="#">X</a>
+            </p>
+            <p class="diploma-lock" data-diploma-lock>Se desbloquea al completar los {total} desafíos.</p>
+            <p class="diploma-fine">
+              Es un diploma de participación autodeclarado, generado en tu navegador. No es una certificación acreditada.
+            </p>
+          </form>
+        </div>
+        <div class="diploma-preview">
+          <canvas width="1200" height="630" data-diploma-canvas aria-label="Vista previa del diploma" role="img"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="subscribe" aria-labelledby="subscribe-title">
+      <div class="subscribe-inner">
+        <h2 id="subscribe-title">Te aviso cuando se publique cada día</h2>
+        <p>La serie está en preparación. Deja tu correo y te escribo cuando salga cada entrega.</p>
+        <form
+          class="subscribe-form"
+          name={SUBSCRIBE_FORM_NAME}
+          method="POST"
+          data-netlify="true"
+          netlify-honeypot="bot-field"
+          data-subscribe-form
+        >
+          <input type="hidden" name="form-name" value={SUBSCRIBE_FORM_NAME} />
+          <p class="hp" aria-hidden="true">
+            <label>No completar: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
+          <label for="subscribe-email">Correo electrónico</label>
+          <div class="subscribe-row">
+            <input id="subscribe-email" name="email" type="email" required autocomplete="email" placeholder="tu@correo.com" />
+            <button type="submit" class="btn-primary">Avisarme</button>
+          </div>
+          <label class="consent">
+            <input type="checkbox" name="consent" value="si" required />
+            <span>Acepto recibir correos sobre esta serie y sé que puedo darme de baja cuando quiera.</span>
+          </label>
+          <p class="subscribe-fine">
+            Tu correo se guarda en Netlify Forms y solo se usará para avisarte sobre esta serie. Para borrarlo, escríbeme desde
+            <a href="/contact">contacto</a>.
+          </p>
+          <p class="subscribe-status" role="status" data-subscribe-status></p>
+        </form>
+      </div>
+    </section>
+
     <section class="phases" aria-labelledby="phases-title">
       <h2 id="phases-title">Las cuatro fases</h2>
       <div class="phase-cards">
@@ -173,6 +262,10 @@ const clientData = {
 
         <dl class="detail-list">
           <div>
+            <dt>El caso</dt>
+            <dd data-detail-case></dd>
+          </div>
+          <div>
             <dt>Objetivo</dt>
             <dd data-detail-objective></dd>
           </div>
@@ -189,6 +282,38 @@ const clientData = {
             <dd data-detail-connection></dd>
           </div>
         </dl>
+
+        <section class="detail-sources" aria-labelledby="detail-sources-title">
+          <h3 id="detail-sources-title">Fuentes oficiales</h3>
+          <ul data-detail-sources></ul>
+          <p class="sources-checked">Enlaces verificados el {ADVENT_SOURCES_CHECKED_AT}.</p>
+        </section>
+
+        {solved && solvedDay && (
+          <section class="solved" data-solved data-solved-day={solvedDay.day} hidden aria-labelledby="solved-title">
+            <p class="solved-by">
+              <span class="ai-avatar" aria-hidden="true">AI</span>
+              <span>Ejemplo resuelto por <strong>@{solved.author}</strong></span>
+            </p>
+            <h3 id="solved-title">{solved.task}</h3>
+            <p class="solved-disclosure">{solved.disclosure}</p>
+            <p><strong>Problema.</strong> {solved.problem}</p>
+            <dl class="solved-template">
+              {solved.template.map((row) => (
+                <div>
+                  <dt>{row.label}</dt>
+                  <dd>{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+            <p><strong>Clasificación:</strong> {solved.classification} {solved.justification}</p>
+          </section>
+        )}
+
+        <label class="complete-toggle">
+          <input type="checkbox" data-complete />
+          <span>Completé el desafío de este día</span>
+        </label>
 
         <footer class="detail-nav">
           <button type="button" class="nav-btn" data-prev><span aria-hidden="true">←</span> Día anterior</button>
@@ -462,12 +587,100 @@ const clientData = {
   .detail button:focus-visible, .btn-reset:focus-visible { outline: 3px solid var(--ink, var(--ink-blue)); outline-offset: 2px; }
   .btn-reset:focus-visible { outline-color: #fff; }
 
+  /* ---------- Completion ---------- */
+  .door[data-completed="true"]::after {
+    content: "✓"; position: absolute; top: 0.45rem; right: 0.55rem; z-index: 3; width: 1.4rem; height: 1.4rem;
+    border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800;
+    background: #22c55e; color: #052e16;
+  }
+  .complete-toggle {
+    display: flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; padding: 0.75rem 0.9rem; border-radius: 0.7rem;
+    background: color-mix(in srgb, #22c55e 12%, transparent); border: 1px solid color-mix(in srgb, #22c55e 45%, transparent);
+    font-weight: 600; cursor: pointer;
+  }
+  .complete-toggle input { width: 1.15rem; height: 1.15rem; accent-color: #16a34a; }
+
+  /* ---------- Dialog: sources and solved example ---------- */
+  .detail-sources, .solved { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--surface-stroke, #e3e0d4); }
+  .detail-sources h3, .solved h3 { margin: 0 0 0.5rem; font-family: "Manrope", system-ui, sans-serif; font-size: 1rem; }
+  .detail-sources ul { margin: 0; padding-left: 1.1rem; display: grid; gap: 0.45rem; }
+  .detail-sources a { color: var(--ink, var(--ink-blue)); font-weight: 600; text-underline-offset: 3px; }
+  .detail-sources .source-note { display: block; font-size: 0.85rem; color: var(--on-surface-variant, #52525b); }
+  .sources-checked { margin: 0.6rem 0 0; font-size: 0.8rem; color: var(--on-surface-variant, #52525b); }
+  .solved {
+    padding: 1rem; border-radius: 0.9rem; border: 1px solid color-mix(in srgb, var(--ink, #2563eb) 35%, transparent);
+    background: color-mix(in srgb, var(--ink, #2563eb) 6%, var(--surface-container-lowest, #fff));
+  }
+  .solved p { margin: 0 0 0.6rem; line-height: 1.55; }
+  .solved-by { display: flex; align-items: center; gap: 0.55rem; font-size: 0.9rem; }
+  .ai-avatar {
+    width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.72rem; font-weight: 800;
+    color: #fff; background: linear-gradient(135deg, var(--c-blue), var(--c-violet));
+  }
+  .solved-disclosure { font-size: 0.85rem; color: var(--on-surface-variant, #52525b); font-style: italic; }
+  .solved-template { margin: 0 0 0.6rem; display: grid; gap: 0.4rem; }
+  .solved-template div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.6rem; font-size: 0.92rem; }
+  .solved-template dt { font-weight: 700; color: var(--ink, var(--ink-blue)); }
+  .solved-template dd { margin: 0; }
+
+  /* ---------- Diploma ---------- */
+  .diploma { background: var(--stage-bg); color: var(--stage-text); padding: 3.5rem 1.25rem; }
+  .diploma-inner { max-width: 72rem; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 2rem; align-items: center; }
+  .diploma .eyebrow { margin: 0; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--c-amber); }
+  .diploma h2 { margin: 0.4rem 0 0.75rem; color: var(--stage-text); font-family: "Manrope", system-ui, sans-serif; font-size: clamp(1.6rem, 4vw, 2.2rem); letter-spacing: -0.02em; }
+  .diploma-copy > p { color: var(--stage-muted); line-height: 1.6; }
+  .diploma-progress { margin: 1rem 0 1.25rem; max-width: none; }
+  .diploma-form { display: grid; gap: 0.6rem; }
+  .diploma-form label { font-size: 0.9rem; font-weight: 600; }
+  .diploma-form input[type="text"], .subscribe-form input[type="email"] {
+    font: inherit; padding: 0.7rem 0.85rem; border-radius: 0.65rem; border: 1px solid var(--stage-line);
+    background: rgba(255, 255, 255, 0.06); color: var(--stage-text);
+  }
+  .diploma-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  .btn-primary, .btn-ghost {
+    cursor: pointer; font: inherit; font-weight: 700; padding: 0.7rem 1.1rem; border-radius: 0.65rem;
+  }
+  .btn-primary { border: 0; color: #0a0f1f; background: linear-gradient(120deg, var(--c-amber), #fde68a); }
+  .btn-primary:disabled { cursor: not-allowed; opacity: 0.45; }
+  .btn-ghost { border: 1px solid var(--stage-line); background: transparent; color: var(--stage-text); }
+  .btn-primary:focus-visible, .btn-ghost:focus-visible, .diploma a:focus-visible, .diploma input:focus-visible,
+  .subscribe input:focus-visible, .subscribe a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .diploma-share-links { margin: 0; font-size: 0.9rem; color: var(--stage-muted); }
+  .diploma-share-links a { color: var(--stage-text); font-weight: 600; }
+  .diploma-lock { margin: 0; font-size: 0.9rem; color: var(--c-amber); font-weight: 600; }
+  .diploma-fine { margin: 0; font-size: 0.8rem; color: var(--stage-muted); }
+  .diploma-preview canvas {
+    width: 100%; height: auto; display: block; border-radius: 0.9rem; border: 1px solid var(--stage-line);
+    box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.45);
+  }
+
+  /* ---------- Subscribe ---------- */
+  .subscribe { background: var(--stage-bg-2); color: var(--stage-text); padding: 3rem 1.25rem; }
+  .subscribe-inner { max-width: 40rem; margin: 0 auto; text-align: center; }
+  .subscribe h2 { margin: 0 0 0.5rem; color: var(--stage-text); font-family: "Manrope", system-ui, sans-serif; font-size: clamp(1.4rem, 3.4vw, 1.9rem); }
+  .subscribe-inner > p { color: var(--stage-muted); margin: 0 0 1.25rem; }
+  .subscribe-form { display: grid; gap: 0.7rem; text-align: left; }
+  .subscribe-form > label:first-of-type { font-size: 0.9rem; font-weight: 600; }
+  .subscribe-row { display: flex; gap: 0.6rem; }
+  .subscribe-row input { flex: 1; min-width: 0; }
+  .consent { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9rem; color: var(--stage-muted); }
+  .consent input { margin-top: 0.2rem; accent-color: var(--c-amber); }
+  .subscribe-fine { margin: 0; font-size: 0.8rem; color: var(--stage-muted); }
+  .subscribe-fine a { color: var(--stage-text); }
+  .subscribe-status { margin: 0; min-height: 1.4em; font-weight: 600; }
+  .subscribe-status[data-state="ok"] { color: #86efac; }
+  .subscribe-status[data-state="error"] { color: #fca5a5; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
   /* ---------- Responsive ---------- */
   @media (max-width: 1023px) {
+    .diploma-inner { grid-template-columns: 1fr; }
     .grid, .phase-operacion .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     .phase-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (max-width: 639px) {
+    .subscribe-row { flex-direction: column; }
+    .solved-template div { grid-template-columns: 1fr; gap: 0.1rem; }
     .grid, .phase-operacion .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.65rem; }
     .inside-title { -webkit-line-clamp: 4; font-size: 0.7rem; }
     .phase-cards { grid-template-columns: 1fr; }
@@ -497,6 +710,9 @@ const clientData = {
     deliverable: string;
     status: "draft" | "planned";
     statusLabel: string;
+    caseStudy: string;
+    sources: { label: string; url: string; note?: string }[];
+    solvedExample?: unknown;
   };
   type AdventData = {
     total: number;
@@ -505,6 +721,26 @@ const clientData = {
   };
 
   const STORAGE_KEY = "advent-ai-engineer:opened";
+  const COMPLETED_KEY = "advent-ai-engineer:completed";
+  const PAGE_URL = "https://jaimehernandez.dev/adviento-ai-engineer";
+
+  const readSet = (key: string, valid: (n: number) => boolean) => {
+    const set = new Set<number>();
+    try {
+      const raw = JSON.parse(localStorage.getItem(key) ?? "[]");
+      if (Array.isArray(raw)) raw.forEach((n) => Number.isInteger(n) && valid(n) && set.add(n));
+    } catch {
+      /* storage unavailable or corrupted: start empty */
+    }
+    return set;
+  };
+  const writeSet = (key: string, set: Set<number>) => {
+    try {
+      localStorage.setItem(key, JSON.stringify([...set].sort((a, b) => a - b)));
+    } catch {
+      /* ignore quota/privacy-mode errors */
+    }
+  };
 
   function init() {
     const root = document.querySelector<HTMLElement>("[data-advent]");
@@ -525,24 +761,23 @@ const clientData = {
     const nextBtn = q("[data-next]") as HTMLButtonElement;
 
     // ---- Persistence ----
-    const opened = new Set<number>();
-    try {
-      const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? "[]");
-      if (Array.isArray(raw)) raw.forEach((n) => Number.isInteger(n) && doors.has(n) && opened.add(n));
-    } catch {
-      /* storage unavailable or corrupted: start empty */
-    }
+    const opened = readSet(STORAGE_KEY, (n) => doors.has(n));
+    const completed = readSet(COMPLETED_KEY, (n) => doors.has(n));
     const persist = () => {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify([...opened].sort((a, b) => a - b)));
-      } catch {
-        /* ignore quota/privacy-mode errors */
-      }
+      writeSet(STORAGE_KEY, opened);
+      writeSet(COMPLETED_KEY, completed);
     };
 
+    const completedCountEl = root.querySelector<HTMLElement>("[data-completed-count]")!;
+    const completeBox = q("[data-complete]") as HTMLInputElement;
     const render = () => {
-      doors.forEach((btn, day) => btn.setAttribute("aria-pressed", String(opened.has(day))));
+      doors.forEach((btn, day) => {
+        btn.setAttribute("aria-pressed", String(opened.has(day)));
+        btn.dataset.completed = String(completed.has(day));
+      });
       countEl.textContent = String(opened.size);
+      completedCountEl.textContent = String(completed.size);
+      renderDiploma();
     };
 
     // ---- Dialog ----
@@ -565,6 +800,29 @@ const clientData = {
       q("[data-detail-challenge]").textContent = d.challenge;
       q("[data-detail-deliverable]").textContent = d.deliverable;
       q("[data-detail-connection]").textContent = phase.connection;
+      q("[data-detail-case]").textContent = d.caseStudy;
+      const list = q("[data-detail-sources]");
+      list.replaceChildren(
+        ...d.sources.map((src) => {
+          const li = document.createElement("li");
+          const a = document.createElement("a");
+          a.href = src.url;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.textContent = src.label;
+          li.append(a);
+          if (src.note) {
+            const note = document.createElement("span");
+            note.className = "source-note";
+            note.textContent = src.note;
+            li.append(note);
+          }
+          return li;
+        }),
+      );
+      const solvedEl = dialog.querySelector<HTMLElement>("[data-solved]");
+      if (solvedEl) solvedEl.hidden = Number(solvedEl.dataset.solvedDay) !== d.day;
+      completeBox.checked = completed.has(d.day);
       prevBtn.disabled = day <= 1;
       nextBtn.disabled = day >= data.total;
     };
@@ -602,12 +860,234 @@ const clientData = {
       doors.get(current)?.focus();
     });
 
+    completeBox.addEventListener("change", () => {
+      if (!current) return;
+      if (completeBox.checked) completed.add(current);
+      else completed.delete(current);
+      persist();
+      render();
+      announcer.textContent = completeBox.checked
+        ? `Día ${current} marcado como completado. Llevas ${completed.size} de ${data.total}.`
+        : `Día ${current} desmarcado.`;
+    });
+
+    // ---- Diploma ----
+    const diploma = root.querySelector<HTMLElement>("[data-diploma]")!;
+    const dCanvas = diploma.querySelector<HTMLCanvasElement>("[data-diploma-canvas]")!;
+    const dName = diploma.querySelector<HTMLInputElement>("[data-diploma-name]")!;
+    const dForm = diploma.querySelector<HTMLFormElement>("[data-diploma-form]")!;
+    const dDownload = diploma.querySelector<HTMLButtonElement>("[data-diploma-download]")!;
+    const dShare = diploma.querySelector<HTMLButtonElement>("[data-diploma-share]")!;
+    const dLock = diploma.querySelector<HTMLElement>("[data-diploma-lock]")!;
+    const dDone = diploma.querySelector<HTMLElement>("[data-diploma-done]")!;
+    const dBar = diploma.querySelector<HTMLElement>("[data-diploma-bar]")!;
+    const dFill = diploma.querySelector<HTMLElement>("[data-diploma-fill]")!;
+    const shareText = "Completé los 24 desafíos de «De 0 a AI Engineer», un calendario de adviento técnico sobre IA y agentes.";
+    diploma.querySelector<HTMLAnchorElement>("[data-share-linkedin]")!.href =
+      `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(PAGE_URL)}`;
+    diploma.querySelector<HTMLAnchorElement>("[data-share-x]")!.href =
+      `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(PAGE_URL)}`;
+
+    const isComplete = () => completed.size === data.total;
+    const dateLabel = () =>
+      new Intl.DateTimeFormat("es-CL", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+
+    const fitText = (ctx: CanvasRenderingContext2D, text: string, maxWidth: number, size: number, weight: number, family: string) => {
+      let s = size;
+      do {
+        ctx.font = `${weight} ${s}px ${family}`;
+        s -= 2;
+      } while (ctx.measureText(text).width > maxWidth && s > 18);
+    };
+
+    const drawDiploma = () => {
+      const ctx = dCanvas.getContext("2d");
+      if (!ctx) return;
+      const W = dCanvas.width;
+      const H = dCanvas.height;
+      const display = '"Manrope", system-ui, sans-serif';
+      const body = '"Figtree", system-ui, sans-serif';
+      const name = dName.value.trim() || "Tu nombre";
+      const unlocked = isComplete();
+
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#0a0f1f");
+      bg.addColorStop(0.55, "#16123a");
+      bg.addColorStop(1, "#0b2a3a");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      const glow = (x: number, y: number, r: number, color: string) => {
+        const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+        g.addColorStop(0, color);
+        g.addColorStop(1, "rgba(0,0,0,0)");
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, W, H);
+      };
+      glow(140, 90, 420, "rgba(96,140,255,0.35)");
+      glow(W - 120, H - 60, 460, "rgba(167,139,250,0.30)");
+      glow(W - 260, 60, 260, "rgba(251,191,36,0.18)");
+
+      const frame = ctx.createLinearGradient(0, 0, W, 0);
+      ["#fbbf24", "#a78bfa", "#22d3ee", "#7aa2ff"].forEach((c, i) => frame.addColorStop(i / 3, c));
+      ctx.strokeStyle = frame;
+      ctx.lineWidth = 6;
+      ctx.strokeRect(28, 28, W - 56, H - 56);
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 1;
+      ctx.strokeRect(44, 44, W - 88, H - 88);
+
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#fbbf24";
+      ctx.font = `700 22px ${body}`;
+      ctx.fillText("DIPLOMA DE FINALIZACIÓN", W / 2, 118);
+
+      const titleGrad = ctx.createLinearGradient(W / 2 - 300, 0, W / 2 + 300, 0);
+      titleGrad.addColorStop(0, "#ffffff");
+      titleGrad.addColorStop(1, "#a5b8ff");
+      ctx.fillStyle = titleGrad;
+      ctx.font = `800 58px ${display}`;
+      ctx.fillText("De 0 a AI Engineer", W / 2, 186);
+
+      ctx.fillStyle = "rgba(238,241,251,0.75)";
+      ctx.font = `400 24px ${body}`;
+      ctx.fillText("Se otorga a", W / 2, 252);
+
+      ctx.fillStyle = "#ffffff";
+      fitText(ctx, name, W - 240, 64, 800, display);
+      ctx.fillText(name, W / 2, 326);
+      const nameWidth = Math.min(ctx.measureText(name).width + 60, W - 200);
+      ctx.fillStyle = frame;
+      ctx.fillRect(W / 2 - nameWidth / 2, 346, nameWidth, 3);
+
+      ctx.fillStyle = "rgba(238,241,251,0.85)";
+      ctx.font = `400 24px ${body}`;
+      ctx.fillText("por completar los 24 desafíos del calendario de adviento técnico", W / 2, 400);
+      ctx.fillText("y construir el recorrido hasta Agent Workflow Lab.", W / 2, 434);
+
+      ctx.font = `600 20px ${body}`;
+      ctx.textAlign = "left";
+      ctx.fillStyle = "#ffffff";
+      ctx.fillText(dateLabel(), 96, 520);
+      ctx.fillStyle = "rgba(238,241,251,0.6)";
+      ctx.font = `400 16px ${body}`;
+      ctx.fillText("Fecha", 96, 545);
+
+      ctx.textAlign = "right";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = `600 20px ${body}`;
+      ctx.fillText("Jaime Hernández · devjaime", W - 96, 520);
+      ctx.fillStyle = "rgba(238,241,251,0.6)";
+      ctx.font = `400 16px ${body}`;
+      ctx.fillText("jaimehernandez.dev/adviento-ai-engineer", W - 96, 545);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "rgba(238,241,251,0.5)";
+      ctx.font = `400 14px ${body}`;
+      ctx.fillText("Diploma de participación autodeclarado · no es una certificación acreditada", W / 2, 588);
+
+      if (!unlocked) {
+        ctx.fillStyle = "rgba(6,10,24,0.62)";
+        ctx.fillRect(0, 0, W, H);
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = `800 40px ${display}`;
+        ctx.fillText(`${completed.size} / ${data.total} desafíos`, W / 2, H / 2 - 4);
+        ctx.fillStyle = "#eef1fb";
+        ctx.font = `500 22px ${body}`;
+        ctx.fillText("Completa todos para desbloquear tu diploma", W / 2, H / 2 + 36);
+      }
+    };
+
+    function renderDiploma() {
+      const done = completed.size;
+      dDone.textContent = String(done);
+      dBar.setAttribute("aria-valuenow", String(done));
+      dFill.style.width = `${Math.round((done / data.total) * 100)}%`;
+      const unlocked = isComplete();
+      dDownload.disabled = !unlocked;
+      dLock.hidden = unlocked;
+      dShare.hidden = !(unlocked && typeof navigator.canShare === "function");
+      drawDiploma();
+    }
+
+    const diplomaBlob = () =>
+      new Promise<Blob | null>((resolve) => dCanvas.toBlob((b) => resolve(b), "image/png"));
+    const fileName = () => {
+      const slug = dName.value.trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      return `diploma-de-0-a-ai-engineer${slug ? `-${slug}` : ""}.png`;
+    };
+
+    dName.addEventListener("input", drawDiploma);
+    dForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isComplete() || !dForm.reportValidity()) return;
+      drawDiploma();
+      const blob = await diplomaBlob();
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = fileName();
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      announcer.textContent = "Diploma descargado.";
+    });
+    dShare.addEventListener("click", async () => {
+      if (!isComplete() || !dForm.reportValidity()) return;
+      drawDiploma();
+      const blob = await diplomaBlob();
+      if (!blob) return;
+      const file = new File([blob], fileName(), { type: "image/png" });
+      const payload = { files: [file], title: "De 0 a AI Engineer", text: `${shareText} ${PAGE_URL}` };
+      try {
+        if (navigator.canShare?.(payload)) await navigator.share(payload);
+        else announcer.textContent = "Tu navegador no permite compartir imágenes. Descarga el diploma y súbelo a tu red.";
+      } catch {
+        /* user cancelled the share sheet */
+      }
+    });
+    if (document.fonts?.ready) document.fonts.ready.then(drawDiploma);
+
+    // ---- Subscribe (Netlify Forms) ----
+    const sForm = root.querySelector<HTMLFormElement>("[data-subscribe-form]");
+    const sStatus = root.querySelector<HTMLElement>("[data-subscribe-status]");
+    sForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!sStatus || !sForm.reportValidity()) return;
+      const button = sForm.querySelector<HTMLButtonElement>("button[type=submit]");
+      if (button) button.disabled = true;
+      sStatus.dataset.state = "";
+      sStatus.textContent = "Enviando…";
+      try {
+        const body = new URLSearchParams();
+        new FormData(sForm).forEach((value, key) => body.append(key, String(value)));
+        const res = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: body.toString(),
+        });
+        if (!res.ok) throw new Error(String(res.status));
+        sForm.reset();
+        sStatus.dataset.state = "ok";
+        sStatus.textContent = "¡Listo! Te avisaré cuando se publique cada día.";
+      } catch {
+        sStatus.dataset.state = "error";
+        sStatus.textContent = "No se pudo registrar tu correo. Intenta de nuevo más tarde.";
+      } finally {
+        if (button) button.disabled = false;
+      }
+    });
+
     // ---- Reset ----
     root.querySelector("[data-reset]")!.addEventListener("click", () => {
+      completed.clear();
       opened.clear();
       persist();
       render();
-      announcer.textContent = "Calendario reiniciado. Todas las puertas están cerradas.";
+      announcer.textContent = "Calendario reiniciado. Todas las puertas están cerradas y los desafíos sin marcar.";
     });
 
     render();

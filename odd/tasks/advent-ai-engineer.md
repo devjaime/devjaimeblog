@@ -24,6 +24,9 @@ The author wants a technical advent series with a striking landing. The blog has
 - [x] T4 Checks: astro check, build, visual verification in browser
 - [x] T5 Commits on feature branch: 9514b1e (page, data, filters) + this docs commit. Not pushed.
 
+- [x] T6 Per-day case + verified official sources, Day 1 solved example credited to devjaime_ai (labelled as AI-made design, not executed)
+- [x] T7 Email signup via Netlify Forms (consent checkbox, honeypot, prerendered page) + challenge completion tracking + client-side PNG diploma unlocked at 24/24
+
 ## Acceptance criteria
 - Page renders 24 doors grouped by 4 phases, keyboard accessible, respects reduced motion, no claim that days are published.
 - No draft article is routable or listed.
@@ -37,3 +40,5 @@ The author wants a technical advent series with a striking landing. The blog has
   - `dist/adviento-ai-engineer/index.html` has `noindex, nofollow`; sitemap has 0 matches.
   - Existing posts with `draft: true`: 0.
 - Browser: door flip, dialog, Esc and persistence verified at 777px width. Not verified: prefers-reduced-motion, mobile 375px, light theme.
+- T6/T7: 21 extra source URLs fetched 2026-12-06 (all OK; docs.claude.com redirects to platform.claude.com, x.ai redirects to grok.com). `astro check` 0 errors; build OK; built HTML has `data-netlify="true"`, honeypot and form-name; noindex kept; sitemap 0 matches. Browser: day 1 dialog shows case, 2 sources, solved example; 24/24 completion enables download and draws diploma with name/date; subscribe shows error locally (expected: Netlify Forms only works when deployed).
+- Pending user decisions: Netlify Forms plan limits and notification email; confirm "devjaime_ai" identity wording.
