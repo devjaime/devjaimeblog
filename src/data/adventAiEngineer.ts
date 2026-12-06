@@ -1,3 +1,5 @@
+import { EN_TRANSLATION } from "./adventAiEngineer.en";
+
 // Editorial plan for the "De 0 a AI Engineer" advent series.
 // Days are numbered without calendar dates on purpose: publication dates
 // have not been approved yet. Do not add dates or mark a day as published
@@ -398,3 +400,75 @@ export const ADVENT_DAYS: AdventDay[] = BASE_DAYS.map((day) => {
   if (!details) throw new Error(`Missing case and sources for day ${day.day}`);
   return { ...day, ...details, ...(day.day === 1 ? { solvedExample: DAY_ONE_SOLVED } : {}) };
 });
+
+// ---------------------------------------------------------------------------
+// Localized content. Spanish is the source of truth; English overrides text
+// fields only. Day numbers, phases, statuses and source URLs are shared.
+// ---------------------------------------------------------------------------
+
+export type AdventLocale = "es" | "en";
+
+export interface AdventSeries {
+  title: string;
+  subtitle: string;
+  project: string;
+  pitch: string;
+  flow: readonly string[];
+}
+
+export interface AdventContent {
+  lang: AdventLocale;
+  series: AdventSeries;
+  phases: AdventPhase[];
+  days: AdventDay[];
+  sourcesCheckedAt: string;
+}
+
+export interface AdventDayTranslation {
+  title: string;
+  objective: string;
+  challenge: string;
+  deliverable: string;
+  caseStudy: string;
+}
+
+export interface AdventTranslation {
+  series: AdventSeries;
+  phases: Record<AdventPhaseId, Pick<AdventPhase, "label" | "range" | "summary">>;
+  days: Record<number, AdventDayTranslation>;
+  sources: Record<string, Pick<AdventSource, "label" | "note">>;
+  solvedExample: Omit<AdventSolvedExample, "author">;
+  sourcesCheckedAt: string;
+}
+
+const ES_CONTENT: AdventContent = {
+  lang: "es",
+  series: ADVENT_SERIES,
+  phases: ADVENT_PHASES,
+  days: ADVENT_DAYS,
+  sourcesCheckedAt: ADVENT_SOURCES_CHECKED_AT,
+};
+
+const translate = (t: AdventTranslation): AdventContent => ({
+  lang: "en",
+  series: t.series,
+  phases: ADVENT_PHASES.map((p) => ({ ...p, ...t.phases[p.id] })),
+  days: ADVENT_DAYS.map((d) => {
+    const tr = t.days[d.day];
+    if (!tr) throw new Error(`Missing English translation for day ${d.day}`);
+    return {
+      ...d,
+      ...tr,
+      sources: d.sources.map((s) => {
+        const override = t.sources[s.url];
+        if (!override) throw new Error(`Missing English source label for ${s.url}`);
+        return { url: s.url, ...override };
+      }),
+      ...(d.solvedExample ? { solvedExample: { author: d.solvedExample.author, ...t.solvedExample } } : {}),
+    };
+  }),
+  sourcesCheckedAt: t.sourcesCheckedAt,
+});
+
+export const getAdventContent = (lang: AdventLocale): AdventContent =>
+  lang === "en" ? translate(EN_TRANSLATION) : ES_CONTENT;

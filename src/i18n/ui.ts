@@ -27,7 +27,7 @@ export const routes: Record<Locale, Record<RouteKey, string>> = {
     about: "/en/about",
     projects: "/en/projects",
     blog: "/en/blog",
-    advent: "/adviento-ai-engineer",
+    advent: "/en/advent-ai-engineer",
     videos: "/en/videos",
     services: "/en/services",
     contact: "/en/contact",
