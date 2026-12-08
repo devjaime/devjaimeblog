@@ -8,8 +8,8 @@ export const fmt = (template: string, values: Record<string, string | number>) =
 export interface AdventUi {
   meta: { title: string; description: string };
   pageUrl: string;
-  status: { draft: string; planned: string };
-  hero: { pill: string; progressGroup: string; draftsReady: string; draftsLabel: string; nothingPublished: string; flowTitle: string };
+  status: { published: string; draft: string; planned: string };
+  hero: { pill: string; progressGroup: string; draftsReady: string; draftsLabel: string; publishedNote: string; flowTitle: string };
   calendar: {
     title: string;
     hint: string;
@@ -53,6 +53,7 @@ export interface AdventUi {
     kicker: string;
     close: string;
     draftNote: string;
+    readArticle: string;
     case: string;
     objective: string;
     challenge: string;
@@ -103,16 +104,16 @@ export const ADVENT_UI: Record<AdventLocale, AdventUi> = {
     meta: {
       title: "De 0 a AI Engineer: calendario de adviento • devjaime",
       description:
-        "Calendario de adviento técnico con 24 días para construir con inteligencia artificial hasta llegar a Agent Workflow Lab. Serie en preparación.",
+        "Calendario de adviento técnico con 24 días para construir con inteligencia artificial hasta llegar a Agent Workflow Lab. Serie en curso.",
     },
     pageUrl: "https://jaimehernandez.dev/adviento-ai-engineer",
-    status: { draft: "Borrador", planned: "Planificado" },
+    status: { published: "Publicado", draft: "Borrador", planned: "Planificado" },
     hero: {
-      pill: "Serie en preparación · borradores en revisión",
+      pill: "Serie en curso · nuevas puertas en revisión",
       progressGroup: "Avance de borradores",
-      draftsReady: "{n} de {total} borradores listos",
-      draftsLabel: "Borradores listos",
-      nothingPublished: "Nada de esta serie está publicado todavía.",
+      draftsReady: "{n} de {total} días escritos",
+      draftsLabel: "Días escritos",
+      publishedNote: "Publicados: {p}. Los demás días escritos son borradores en revisión.",
       flowTitle: "El proyecto que se acumula",
     },
     calendar: {
@@ -144,7 +145,7 @@ export const ADVENT_UI: Record<AdventLocale, AdventUi> = {
     },
     subscribe: {
       title: "Te aviso cuando se publique cada día",
-      intro: "La serie está en preparación. Deja tu correo y te escribo cuando salga cada entrega.",
+      intro: "La serie está en curso. Deja tu correo y te escribo cuando salga cada entrega.",
       honeypot: "No completar:",
       emailLabel: "Correo electrónico",
       emailPlaceholder: "tu@correo.com",
@@ -160,6 +161,7 @@ export const ADVENT_UI: Record<AdventLocale, AdventUi> = {
       kicker: "Día",
       close: "Cerrar detalle",
       draftNote: "Borrador en revisión — aún no publicado.",
+      readArticle: "Leer el artículo del día",
       case: "El caso",
       objective: "Objetivo",
       challenge: "Desafío",
@@ -210,13 +212,13 @@ export const ADVENT_UI: Record<AdventLocale, AdventUi> = {
         "A technical advent calendar with 24 days of building with artificial intelligence, leading up to Agent Workflow Lab. Series in progress.",
     },
     pageUrl: "https://jaimehernandez.dev/en/advent-ai-engineer",
-    status: { draft: "Draft", planned: "Planned" },
+    status: { published: "Published", draft: "Draft", planned: "Planned" },
     hero: {
-      pill: "Series in progress · drafts under review",
+      pill: "Series in progress · new doors under review",
       progressGroup: "Draft progress",
-      draftsReady: "{n} of {total} drafts ready",
-      draftsLabel: "Drafts ready",
-      nothingPublished: "Nothing in this series has been published yet. The written articles will be in Spanish.",
+      draftsReady: "{n} of {total} days written",
+      draftsLabel: "Days written",
+      publishedNote: "Published: {p}. The other written days are drafts under review. Articles are in Spanish.",
       flowTitle: "The project you build up",
     },
     calendar: {
@@ -264,6 +266,7 @@ export const ADVENT_UI: Record<AdventLocale, AdventUi> = {
       kicker: "Day",
       close: "Close details",
       draftNote: "Draft under review — not published yet.",
+      readArticle: "Read the article (in Spanish)",
       case: "The case",
       objective: "Goal",
       challenge: "Challenge",
