@@ -34,7 +34,7 @@ La técnica que ataca esto se llama RAG (*Retrieval-Augmented Generation*, gener
 3. **Generar con citas.** El modelo recibe la pregunta y solo esos fragmentos, y se le pide responder usando únicamente ese material e indicando el identificador de cada dato.
 4. **Admitir el vacío.** Si ningún fragmento responde la pregunta, la respuesta correcta es decir que no hay información suficiente.
 
-Fragmentar tiene un costo: un trozo aislado puede perder el contexto que lo hacía comprensible. Anthropic describe este problema y propone que cada fragmento lleve una breve nota que lo sitúe dentro de su documento; reporta mejoras en la recuperación, que debes tomar como cifras del autor y no como resultado tuyo. Google Cloud, por su parte, insiste en que un sistema RAG sin pruebas repetibles falla en silencio. Esa idea nos lleva al día 8.
+Fragmentar tiene un costo: un trozo aislado puede perder el contexto que lo hacía comprensible. Anthropic describe este problema y propone que cada fragmento lleve una breve nota que lo sitúe dentro de su documento; reporta mejoras en la recuperación, que debes tomar como cifras del autor y no como resultado tuyo. Google Cloud, por su parte, advierte que un sistema RAG que no se evalúa a fondo produce fallos silenciosos. Esa idea nos lleva al día 8.
 
 ## Un ejemplo sobre el repositorio de issues
 
