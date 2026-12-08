@@ -23,7 +23,7 @@ Muchas personas que desarrollan software ya usan asistentes de IA todos los día
 
 Para recorrer ese camino preparé **[De 0 a AI Engineer](/adviento-ai-engineer)**, un calendario de adviento técnico de 24 desafíos. Cada día trae un concepto, un caso concreto y un desafío que puedes completar y verificar. Los desafíos se acumulan y terminan en un proyecto final: **Agent Workflow Lab**, un laboratorio donde un agente trabaja sobre un repositorio de ejemplo dentro de límites, ejecuta pruebas y entrega evidencia para revisión humana.
 
-**Estado de la serie:** el calendario ya se puede explorar completo. Las entregas escritas se publicarán día a día. Por ahora los días 1 al 8 están en revisión y los demás están planificados.
+**Estado de la serie:** el calendario ya se puede explorar completo. Las entregas escritas se publicarán día a día. El [día 1](/blog/2026-12-08-de-0-a-ai-engineer-dia-1-que-hace-un-ai-engineer) ya está publicado, los días 2 al 8 están en revisión y los demás están planificados.
 
 ## Cómo funciona, en menos de 40 segundos
 
@@ -77,7 +77,7 @@ La conclusión del ejemplo vale para toda la serie: esa tarea no necesita un age
 
 ## Empieza aquí
 
-Abre el **[calendario De 0 a AI Engineer](/adviento-ai-engineer)**, entra por la puerta 1 y descompón tu primera tarea. Si lo compartes, cuéntame qué tarea elegiste: me ayuda a ajustar los próximos días.
+Abre el **[calendario De 0 a AI Engineer](/adviento-ai-engineer)**, entra por la puerta 1 o lee directamente el **[artículo del día 1](/blog/2026-12-08-de-0-a-ai-engineer-dia-1-que-hace-un-ai-engineer)**, y descompón tu primera tarea. Si lo compartes, cuéntame qué tarea elegiste: me ayuda a ajustar los próximos días.
 
 ## Fuentes citadas en este artículo
 

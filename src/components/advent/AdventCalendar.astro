@@ -16,7 +16,8 @@ const SUBSCRIBE_FORM_NAME = "advent-ai-engineer-subscribe";
 const solvedDay = days.find((d) => d.solvedExample);
 const solved = solvedDay?.solvedExample;
 
-const draftCount = days.filter((d) => d.status === "draft").length;
+const draftCount = days.filter((d) => d.status !== "planned").length;
+const publishedCount = days.filter((d) => d.status === "published").length;
 const total = days.length;
 const progressPct = Math.round((draftCount / total) * 100);
 
@@ -63,7 +64,7 @@ const clientData = {
           <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax={total} aria-valuenow={draftCount} aria-label={ui.hero.draftsLabel}>
             <span class="progress-fill" style={`width:${progressPct}%`}></span>
           </div>
-          <p class="progress-note">{ui.hero.nothingPublished}</p>
+          <p class="progress-note">{fmt(ui.hero.publishedNote, { p: publishedCount })}</p>
         </div>
 
         <div class="flow">
@@ -238,6 +239,9 @@ const clientData = {
         <h2 id="detail-title" data-detail-title></h2>
         <p class="detail-status"><span class="badge" data-detail-status></span></p>
         <p class="detail-note" data-detail-note hidden>{ui.dialog.draftNote}</p>
+        <p class="detail-article" data-detail-article hidden>
+          <a data-detail-article-link href="#">{ui.dialog.readArticle} <span aria-hidden="true">→</span></a>
+        </p>
 
         <dl class="detail-list">
           <div>
@@ -500,6 +504,7 @@ const clientData = {
     position: relative; display: inline-block; padding: 0.15rem 0.5rem; border-radius: 999px; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.02em;
   }
   .badge-draft { background: #fde68a; color: #422006; }
+  .badge-published { background: #86efac; color: #052e16; }
   .badge-planned { background: rgba(255, 255, 255, 0.16); color: #f1f4fc; border: 1px solid rgba(255, 255, 255, 0.28); }
   .knob { position: absolute; right: 0.7rem; top: 50%; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: rgba(255, 255, 255, 0.75); box-shadow: 0 0 6px rgba(255, 255, 255, 0.5); }
 
@@ -552,7 +557,14 @@ const clientData = {
   .detail h2 { margin: 0.6rem 0 0.6rem; font-family: "Manrope", system-ui, sans-serif; font-size: clamp(1.4rem, 3.4vw, 1.9rem); line-height: 1.2; letter-spacing: -0.02em; }
   .detail-status { margin: 0 0 0.6rem; }
   .detail .badge-draft { background: #fde68a; color: #422006; }
+  .detail .badge-published { background: #bbf7d0; color: #052e16; }
   .detail .badge-planned { background: var(--surface-container-high, #eceae2); color: var(--on-surface, #171717); border: 1px solid var(--outline, #c9c7bc); }
+  .detail-article { margin: 0 0 1rem; }
+  .detail-article a {
+    display: inline-flex; gap: 0.4rem; align-items: center; padding: 0.55rem 0.9rem; border-radius: 0.6rem;
+    font-weight: 700; text-decoration: none; background: #052e16; color: #ecfdf5;
+  }
+  .detail-article a:hover, .detail-article a:focus-visible { background: #14532d; }
   .detail-note {
     margin: 0 0 1rem; padding: 0.6rem 0.8rem; border-radius: 0.6rem; font-size: 0.9rem; font-weight: 600;
     background: #fef3c7; color: #422006; border: 1px solid #fcd34d;
@@ -695,7 +707,8 @@ const clientData = {
     objective: string;
     challenge: string;
     deliverable: string;
-    status: "draft" | "planned";
+    status: "published" | "draft" | "planned";
+    articleUrl?: string;
     statusLabel: string;
     caseStudy: string;
     labPiece: string;
@@ -789,6 +802,9 @@ const clientData = {
       status.textContent = d.statusLabel;
       status.className = `badge badge-${d.status}`;
       q("[data-detail-note]").hidden = d.status !== "draft";
+      const article = q("[data-detail-article]");
+      article.hidden = !d.articleUrl;
+      if (d.articleUrl) (q("[data-detail-article-link]") as HTMLAnchorElement).href = d.articleUrl;
       q("[data-detail-objective]").textContent = d.objective;
       q("[data-detail-challenge]").textContent = d.challenge;
       q("[data-detail-deliverable]").textContent = d.deliverable;

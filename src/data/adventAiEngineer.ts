@@ -7,7 +7,7 @@ import { EN_TRANSLATION } from "./adventAiEngineer.en";
 
 export type AdventPhaseId = "fundamentos" | "datos" | "agentes" | "operacion";
 
-export type AdventStatus = "draft" | "planned";
+export type AdventStatus = "published" | "draft" | "planned";
 
 export interface AdventPhase {
   id: AdventPhaseId;
@@ -40,6 +40,8 @@ interface AdventDayBase {
   challenge: string;
   deliverable: string;
   status: AdventStatus;
+  /** Blog path of the day's article once it is published. */
+  articleUrl?: string;
 }
 
 export interface AdventDay extends AdventDayBase {
@@ -104,7 +106,8 @@ const BASE_DAYS: AdventDayBase[] = [
     objective: "Diferenciar usar un asistente, hacer ingeniería de IA y diseñar sistemas agénticos.",
     challenge: "Describir un caso de uso y separar entradas, modelo, datos, herramientas y resultado.",
     deliverable: "Un diagrama o lista con el problema y sus componentes.",
-    status: "draft",
+    status: "published",
+    articleUrl: "/blog/2026-12-08-de-0-a-ai-engineer-dia-1-que-hace-un-ai-engineer",
   },
   {
     day: 2,

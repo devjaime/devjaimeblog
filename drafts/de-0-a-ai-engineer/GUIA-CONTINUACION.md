@@ -10,7 +10,7 @@
 
 ## Estructura fija
 
-Copia el frontmatter de `dia-01-que-hace-un-ai-engineer.md` y cambia `title`, `description`, `tags`, `series_day` y `time`. Mantén `draft: true` y `reviewStatus: draft`.
+Copia el frontmatter de `dia-02-tokens-contexto-inferencia.md` y cambia `title`, `description`, `tags`, `series_day` y `time`. Mantén `draft: true` y `reviewStatus: draft`.
 
 1. Bloque inicial: «Día N de 24 · Bloque». Qué podrá hacer el lector al terminar.
 2. `## El problema` — por qué importa, con un caso de desarrollo de software.
@@ -57,3 +57,9 @@ Extensión: 500–900 palabras. Prioriza la comprensión antes que la longitud.
 1. Cambia `status` del día en `src/data/adventAiEngineer.ts` de `planned` a `draft`. El progreso de la página se actualiza solo.
 2. Agrega sus fuentes a la sección 6 del `README.md` de esta carpeta.
 3. Ejecuta `npm run check` y `npm run build`.
+
+## Al publicar un día
+
+1. Vuelve a comprobar que sus fuentes respondan.
+2. Mueve el archivo a `src/pages/blog/AAAA-MM-DD-de-0-a-ai-engineer-dia-N-<slug>.md` con el frontmatter de un artículo publicado (`filename`, `layout`, `timestamp`, `publishDate`, `modifiedDate`, `draft: false`, `reviewStatus: published`) y una línea que enlace al calendario.
+3. En `src/data/adventAiEngineer.ts`, cambia `status` a `published` y agrega `articleUrl` con la ruta del artículo. La puerta mostrará el enlace al artículo.

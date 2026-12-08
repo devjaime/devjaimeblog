@@ -1,7 +1,9 @@
 ---
-# BORRADOR — no mover a src/pages/blog/ hasta aprobar fecha y revisión.
-# Al publicarlo: agregar filename, layout, timestamp y publishDate según las
-# convenciones del blog. Fecha pendiente de aprobación.
+filename: "2026-12-08-de-0-a-ai-engineer-dia-1-que-hace-un-ai-engineer"
+layout: "../../layouts/BlogLayout.astro"
+timestamp: "2026-12-08T12:00:00-03:00"
+publishDate: "2026-12-08T12:00:00-03:00"
+modifiedDate: "2026-12-08T12:00:00-03:00"
 title: "Día 1: ¿Qué hace un AI Engineer?"
 description: "Usar un asistente, construir con IA y diseñar sistemas agénticos son trabajos distintos. Primer día de la serie De 0 a AI Engineer."
 author:
@@ -12,12 +14,14 @@ tags: ["AI Engineering", "IA Generativa", "Agentes", "De 0 a AI Engineer"]
 category: "AI Engineering"
 series: "De 0 a AI Engineer"
 series_day: 1
-draft: true
-reviewStatus: draft
+draft: false
+time: 7
 lang: es
 type: article
-time: 7
+reviewStatus: published
 ---
+
+*Este artículo es la puerta 1 del calendario [De 0 a AI Engineer](/adviento-ai-engineer): 24 desafíos para construir con IA, de los fundamentos a un agente con evidencia para revisión humana.*
 
 > **Día 1 de 24 · Fundamentos.** Al terminar este artículo podrás distinguir tres trabajos que suelen mezclarse: usar un asistente de IA, hacer ingeniería con IA y diseñar un sistema agéntico. También tendrás un caso de uso descompuesto en sus piezas, que usaremos durante toda la serie.
 

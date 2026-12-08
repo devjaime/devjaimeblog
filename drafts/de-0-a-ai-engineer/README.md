@@ -52,8 +52,8 @@ src/pages/en/advent-ai-engineer.astro # página en inglés
 drafts/de-0-a-ai-engineer/            # borradores: Astro NO enruta esta carpeta
   README.md                           # este documento
   00-presentacion-serie.md            # página de presentación
-  dia-01-que-hace-un-ai-engineer.md   # días 1 a 8 en borrador
-  dia-02-tokens-contexto-inferencia.md
+  # día 1 publicado en src/pages/blog/2026-12-08-de-0-a-ai-engineer-dia-1-que-hace-un-ai-engineer.md
+  dia-02-tokens-contexto-inferencia.md  # días 2 a 8 en borrador
   dia-03-elegir-modelo.md
   dia-04-structured-outputs.md
   dia-05-del-prompt-al-contexto.md
