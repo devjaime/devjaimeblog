@@ -29,7 +29,7 @@ El clasificador de issues del día 1 funciona. Ahora aparece la pregunta: ¿nece
 
 1. **Capacidad.** ¿Qué tan difícil es la tarea? Clasificar un issue en tres etiquetas es distinto de razonar sobre un repositorio entero. La capacidad se comprueba con tus propios ejemplos, no con una descripción de marketing.
 2. **Contexto.** ¿Cuántos tokens necesitas enviar y recibir? Recuerda del día 2 que la ventana incluye la respuesta, y que los tokens de un mismo texto varían según el modelo.
-3. **Latencia.** ¿Cuánto puede esperar quien usa el sistema? La documentación de Anthropic ofrece una comparación relativa entre modelos (por ejemplo, «rápido» frente a «moderado») y advierte que la latencia real depende del largo del prompt, del largo de la salida y del esfuerzo de razonamiento (cuánto «piensa» el modelo antes de responder, algo que algunos modelos permiten ajustar). Es una orientación, no una medición de tu caso.
+3. **Latencia.** ¿Cuánto puede esperar quien usa el sistema? La documentación de Anthropic ofrece una latencia comparativa entre modelos (por ejemplo, «rápido» frente a «moderado»). Es una orientación relativa, no una medición de tu caso: en tu sistema, el tiempo de respuesta también dependerá de cuánto envías, de cuánto genera el modelo y de su configuración, así que mídelo con tus propios ejemplos.
 4. **Costo.** Los precios se expresan por millón de tokens, con tarifas distintas para entrada y salida. El costo de una tarea es aproximadamente tokens × tarifa, multiplicado por cuántas veces la ejecutas. La propia página de precios recomienda tareas simples en modelos más pequeños y avisa que los precios cambian.
 
 ## De dónde sacar los datos
