@@ -113,7 +113,7 @@ const BASE_DAYS: AdventDayBase[] = [
     objective: "Entender qué recibe y qué devuelve un modelo, y por qué el contexto tiene límites.",
     challenge: "Comparar dos instrucciones sobre el mismo problema y registrar las diferencias.",
     deliverable: "Una comparación que no atribuye causas que no se midieron.",
-    status: "planned",
+    status: "draft",
   },
   {
     day: 3,
@@ -122,7 +122,7 @@ const BASE_DAYS: AdventDayBase[] = [
     objective: "Seleccionar un modelo según la tarea y no según la moda.",
     challenge: "Armar una tabla de dos modelos con documentación y precios vigentes, o con datos hipotéticos marcados.",
     deliverable: "Criterios de selección, sin resultados inventados.",
-    status: "planned",
+    status: "draft",
   },
   {
     day: 4,
@@ -131,7 +131,7 @@ const BASE_DAYS: AdventDayBase[] = [
     objective: "Definir esquemas y validar la salida de un modelo.",
     challenge: "Diseñar un JSON Schema para una tarea con título, criterios y prioridad, y validarlo.",
     deliverable: "JSON válido y casos de error documentados.",
-    status: "planned",
+    status: "draft",
   },
   {
     day: 5,
@@ -140,7 +140,7 @@ const BASE_DAYS: AdventDayBase[] = [
     objective: "Separar instrucciones, contexto y evidencia.",
     challenge: "Preparar dos contextos distintos para analizar un repositorio de ejemplo.",
     deliverable: "Comparación de la información entregada y sus límites.",
-    status: "planned",
+    status: "draft",
   },
   {
     day: 6,
@@ -149,7 +149,7 @@ const BASE_DAYS: AdventDayBase[] = [
     objective: "Representar contenido para encontrar información relacionada.",
     challenge: "Crear un conjunto pequeño de documentos y diseñar una consulta semántica (pseudocódigo si no hay modelo).",
     deliverable: "Explicación de la similitud y de sus límites.",
-    status: "planned",
+    status: "draft",
   },
   {
     day: 7,
@@ -158,7 +158,7 @@ const BASE_DAYS: AdventDayBase[] = [
     objective: "Recuperar fragmentos relevantes y fundamentar una respuesta.",
     challenge: "Construir o bosquejar un buscador sobre 3–5 documentos de ejemplo.",
     deliverable: "Respuesta con referencias y un caso sin información suficiente.",
-    status: "planned",
+    status: "draft",
   },
   {
     day: 8,
@@ -167,7 +167,7 @@ const BASE_DAYS: AdventDayBase[] = [
     objective: "Escribir criterios de éxito y un dataset de prueba.",
     challenge: "Crear 10 casos para evaluar preguntas sobre el repositorio.",
     deliverable: "Archivo de casos con entrada, expectativa y criterio de aprobación.",
-    status: "planned",
+    status: "draft",
   },
   {
     day: 9,

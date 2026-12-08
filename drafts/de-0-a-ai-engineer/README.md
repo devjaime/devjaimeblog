@@ -45,11 +45,21 @@ Esta organización sigue las convenciones reales del blog (Astro y Markdown en `
 
 ```text
 src/data/adventAiEngineer.ts          # plan editorial (sin fechas) → alimenta la página
-src/pages/adviento-ai-engineer.astro  # calendario interactivo (noindex, fuera del sitemap)
+src/data/adventAiEngineer.en.ts       # traducción al inglés del calendario
+src/components/advent/                # calendario interactivo (ES y EN)
+src/pages/adviento-ai-engineer.astro  # página en español
+src/pages/en/advent-ai-engineer.astro # página en inglés
 drafts/de-0-a-ai-engineer/            # borradores: Astro NO enruta esta carpeta
   README.md                           # este documento
   00-presentacion-serie.md            # página de presentación
-  dia-01-que-hace-un-ai-engineer.md   # día 1 completo
+  dia-01-que-hace-un-ai-engineer.md   # días 1 a 8 en borrador
+  dia-02-tokens-contexto-inferencia.md
+  dia-03-elegir-modelo.md
+  dia-04-structured-outputs.md
+  dia-05-del-prompt-al-contexto.md
+  dia-06-embeddings-buscar-por-significado.md
+  dia-07-rag-responder-con-fuentes.md
+  dia-08-evals-definir-que-es-funciona.md
   glosario.md
   GUIA-CONTINUACION.md                # cómo redactar los días siguientes
 ```
@@ -86,6 +96,17 @@ Verificación de acceso realizada el 6 de diciembre de 2026: todas respondieron.
 - https://opencode.ai/docs/agents. Sin fecha visible.
 - https://modelcontextprotocol.io/docs/getting-started/intro y https://py.sdk.modelcontextprotocol.io/es/get-started/first-steps/. La versión en español es una traducción automática; conviene preferir la inglesa.
 - https://github.com/NousResearch/hermes-agent. Licencia MIT; su descripción proviene del propio proyecto.
+
+Fuentes de los días 2 a 8, verificadas el 8 de diciembre de 2026 (todas respondieron):
+
+- https://platform.claude.com/docs/en/build-with-claude/context-windows. Sin fecha visible.
+- https://platform.claude.com/docs/en/about-claude/models/overview. Sin fecha visible; redirige a /docs/en/models/overview.
+- https://platform.claude.com/docs/en/about-claude/pricing. Sin fecha visible.
+- https://platform.claude.com/docs/en/build-with-claude/structured-outputs. Sin fecha visible.
+- https://json-schema.org/learn/getting-started-step-by-step. Sin fecha visible.
+- https://platform.claude.com/docs/en/build-with-claude/embeddings. Sin fecha visible.
+- https://www.anthropic.com/news/contextual-retrieval. Publicada el 19 de septiembre de 2024.
+- https://cloud.google.com/blog/products/ai-machine-learning/optimizing-rag-retrieval. Publicada el 18 de diciembre de 2024.
 - https://x.ai/news/introducing-grok-bot. Redirige a https://grok.com/news/introducing-grok-bot, anuncio del 11 de agosto de 2026 en beta. Es material del proveedor.
 - https://help.openai.com/es-419/articles/20001530-getting-started-with-your-dot. Artículo de ayuda traducido automáticamente. Es material del proveedor.
 
