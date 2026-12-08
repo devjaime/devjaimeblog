@@ -80,7 +80,7 @@ La pieza de hoy es una plantilla de contexto que separa instrucciones, contexto 
 
 ## Fuentes
 
-- Anthropic, *Effective context engineering for AI agents* (29 de septiembre de 2025; verificado con WebFetch el 8 de diciembre de 2026: responde). https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
+- Anthropic, *Effective context engineering for AI agents* (29 de septiembre de 2025). Consultado el 8 de diciembre de 2026.. https://www.anthropic.com/research/effective-context-engineering-for-ai-agents
 
 ## Mañana
 

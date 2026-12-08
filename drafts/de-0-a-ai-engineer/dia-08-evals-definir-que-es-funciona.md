@@ -66,7 +66,7 @@ Seguimos con el repositorio ficticio y los documentos del día 7. Tres de los 10
 
 ## Cuántos casos y de dónde salen
 
-Diez casos son un punto de partida modesto, no una garantía estadística. Anthropic sugiere comenzar con un conjunto pequeño, de unas pocas decenas de casos sacados de fallos reales, y hacerlo crecer con el tiempo. Para nuestra serie, 10 alcanzan para practicar el método. Google Cloud agrega una regla útil: cambia una sola variable a la vez (el prompt, o el modelo, o el tamaño de los fragmentos), para poder atribuir una diferencia en el puntaje a ese cambio y no a otro.
+Diez casos son un punto de partida modesto, no una garantía estadística. Anthropic sugiere comenzar con un conjunto pequeño, de unas pocas decenas de casos sacados de fallos reales, y aclara que los agentes más maduros pueden necesitar conjuntos más grandes y difíciles. Para nuestra serie, 10 alcanzan para practicar el método. Google Cloud agrega una regla útil: cambia una sola variable a la vez (el prompt, o el modelo, o el tamaño de los fragmentos), para poder atribuir una diferencia en el puntaje a ese cambio y no a otro.
 
 ## Mini desafío
 
