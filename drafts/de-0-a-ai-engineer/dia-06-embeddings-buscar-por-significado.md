@@ -82,7 +82,7 @@ La pieza de hoy es un índice semántico mínimo, o su pseudocódigo, sobre los 
 
 ## Fuentes
 
-- Claude Docs, *Embeddings* (la página no muestra fecha de publicación; verificado con WebFetch el 8 de diciembre de 2026: responde). https://platform.claude.com/docs/en/build-with-claude/embeddings
+- Claude Docs, *Embeddings* (la página no muestra fecha de publicación). Consultado el 8 de diciembre de 2026.. https://platform.claude.com/docs/en/build-with-claude/embeddings
 
 ## Mañana
 
