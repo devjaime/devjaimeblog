@@ -32,7 +32,7 @@ JSON Schema es un vocabulario para describir qué forma debe tener un documento 
 - `type`: el tipo de dato (objeto, texto, entero, arreglo).
 - `properties`: los campos de un objeto y el esquema de cada uno.
 - `required`: la lista de campos obligatorios.
-- `minimum` y `maximum`: límites para valores numéricos.
+- `minimum`, `exclusiveMinimum` y similares: límites para valores numéricos (la guía usa `exclusiveMinimum` para exigir que un precio sea mayor que cero).
 
 Con eso basta para nuestra tarea. Un esquema para «tarea» con título, criterios y prioridad:
 
@@ -93,7 +93,7 @@ El esquema con su validador es el contrato con el que el laboratorio recibe y ve
 
 ## Fuentes
 
-- Claude Docs, *Structured outputs*. Consultado el 8 de diciembre de 2026; la página no muestra fecha de publicación (leí la parte inicial; el final de la página no se revisó). https://platform.claude.com/docs/en/build-with-claude/structured-outputs
+- Claude Docs, *Structured outputs*. Consultado el 8 de diciembre de 2026; la página no muestra fecha de publicación. https://platform.claude.com/docs/en/build-with-claude/structured-outputs
 - JSON Schema, *Creating your first schema*. Consultado el 8 de diciembre de 2026; la página no muestra fecha de publicación. https://json-schema.org/learn/getting-started-step-by-step
 
 ## Mañana
