@@ -892,7 +892,7 @@ main:has(.sm) {
   background: #000;
   color: var(--sm-ink);
   text-decoration: none;
-  transition: background 0.3s ease, opacity 0.35s ease, transform 0.35s var(--sm-ease);
+  transition: background 0.3s ease;
 }
 
 .sm a.sm-job {
@@ -926,9 +926,14 @@ main:has(.sm) {
   display: none;
 }
 
-.sm-job.is-entering {
+/* Fade the card's content, not the card: the grid's grey gap background must never show through. */
+.sm-job > * {
+  transition: opacity 0.35s ease, transform 0.35s var(--sm-ease);
+}
+
+.sm-job.is-entering > * {
   opacity: 0;
-  transform: translateY(8px);
+  transform: translateY(6px);
 }
 
 /* Featured roles */

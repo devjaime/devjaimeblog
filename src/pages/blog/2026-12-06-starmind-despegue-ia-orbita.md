@@ -21,7 +21,7 @@ source: hybrid
 reviewStatus: published
 ---
 
-<link rel="stylesheet" href="/styles/starmind-despegue.css?v=2" />
+<link rel="stylesheet" href="/styles/starmind-despegue.css?v=3" />
 
 La conversación sobre inteligencia artificial pasó años hablando de modelos, después de chips y ahora habla de **energía**. Entrenar e inferir a gran escala requiere gigawatts, terrenos, permisos, agua y refrigeración. SpaceX y Tesla propusieron trasladar parte de ese problema fuera del planeta: satélites con cómputo de IA alimentados por el Sol y una fábrica de chips para abastecerlos.
 
