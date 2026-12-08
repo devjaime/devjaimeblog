@@ -3,7 +3,7 @@ filename: "2026-12-06-calendario-adviento-de-0-a-ai-engineer"
 layout: "../../layouts/BlogLayout.astro"
 timestamp: "2026-12-06T12:00:00-03:00"
 publishDate: "2026-12-06T12:00:00-03:00"
-modifiedDate: "2026-12-06T12:00:00-03:00"
+modifiedDate: "2026-12-08T12:00:00-03:00"
 title: "De 0 a AI Engineer: un calendario de adviento con 24 desafíos para construir con IA"
 description: "Presento una serie técnica en 24 desafíos, de los fundamentos de los LLM a agentes con evaluación, seguridad y observabilidad. Así funciona el calendario interactivo."
 author:
@@ -23,7 +23,7 @@ Muchas personas que desarrollan software ya usan asistentes de IA todos los día
 
 Para recorrer ese camino preparé **[De 0 a AI Engineer](/adviento-ai-engineer)**, un calendario de adviento técnico de 24 desafíos. Cada día trae un concepto, un caso concreto y un desafío que puedes completar y verificar. Los desafíos se acumulan y terminan en un proyecto final: **Agent Workflow Lab**, un laboratorio donde un agente trabaja sobre un repositorio de ejemplo dentro de límites, ejecuta pruebas y entrega evidencia para revisión humana.
 
-**Estado de la serie:** el calendario ya se puede explorar completo. Las entregas escritas se publicarán día a día. Por ahora el día 1 está en revisión y los demás están planificados.
+**Estado de la serie:** el calendario ya se puede explorar completo. Las entregas escritas se publicarán día a día. Por ahora los días 1 al 8 están en revisión y los demás están planificados.
 
 ## Cómo funciona, en menos de 40 segundos
 
