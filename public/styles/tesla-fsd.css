@@ -1,0 +1,474 @@
+/*
+  Tesla FSD post: technical figures (camera coverage, driving stack, network view, SAE levels).
+  Interactive states are opt-in through .tf-js (added by the script); without JavaScript every figure stays readable.
+*/
+.tf {
+  --tf-bg: #07090c;
+  --tf-panel: #0e1218;
+  --tf-ink: #eef2f6;
+  --tf-muted: #94a1ae;
+  --tf-line: rgba(255, 255, 255, 0.1);
+  --tf-accent: #3e9bff;
+  --tf-accent-2: #22d3a6;
+  --tf-warn: #ffb547;
+  --tf-danger: #ff5d6c;
+  --tf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  border: 1px solid var(--tf-line);
+  border-radius: 18px;
+  background: radial-gradient(120% 80% at 50% 0%, #121a26 0%, var(--tf-bg) 65%);
+  color: var(--tf-ink);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.tf * {
+  box-sizing: border-box;
+}
+
+/* Blog prose styles set dark text colors; keep every figure element on the dark palette. */
+.tf h4,
+.tf strong,
+.tf b,
+.tf li,
+.tf li span:last-child {
+  color: var(--tf-ink);
+}
+
+.tf ul {
+  margin-top: 0;
+}
+
+.tf-kicker {
+  margin: 0 0 0.25rem;
+  color: var(--tf-accent);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.tf-title {
+  margin: 0 0 0.4rem;
+  color: var(--tf-ink);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.tf-caption {
+  margin: 0.75rem 0 0;
+  color: var(--tf-muted);
+  font-size: 0.82rem;
+}
+
+.tf-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.8rem 0;
+}
+
+.tf-btn {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--tf-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--tf-muted);
+  font: inherit;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.25s var(--tf-ease);
+}
+
+.tf-btn:hover,
+.tf-btn:focus-visible {
+  border-color: var(--tf-accent);
+  color: var(--tf-ink);
+  outline: none;
+}
+
+.tf-btn[aria-pressed="true"],
+.tf-btn[aria-selected="true"] {
+  border-color: var(--tf-accent);
+  background: rgba(62, 155, 255, 0.16);
+  color: var(--tf-ink);
+}
+
+/* ---------- 1. Camera coverage ---------- */
+.tf-cover {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.tf-cover svg {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+}
+
+.tf-cone {
+  stroke-width: 1;
+  transition: opacity 0.3s var(--tf-ease);
+}
+
+.tf-cone--front { fill: rgba(62, 155, 255, 0.12); stroke: rgba(62, 155, 255, 0.55); }
+.tf-cone--side { fill: rgba(34, 211, 166, 0.12); stroke: rgba(34, 211, 166, 0.55); }
+.tf-cone--rear { fill: rgba(255, 181, 71, 0.14); stroke: rgba(255, 181, 71, 0.6); }
+
+.tf-cover[data-focus] .tf-cone {
+  opacity: 0.15;
+}
+
+.tf-cover[data-focus="front"] .tf-cone--front,
+.tf-cover[data-focus="side"] .tf-cone--side,
+.tf-cover[data-focus="rear"] .tf-cone--rear {
+  opacity: 1;
+}
+
+.tf-car-body { fill: #1b2430; stroke: #5d6b7a; stroke-width: 1.5; }
+.tf-car-glass { fill: #0b1018; stroke: #33404d; }
+.tf-cam { fill: var(--tf-ink); }
+
+.tf-car--y { display: none; }
+.tf-cover[data-model="y"] .tf-car--3 { display: none; }
+.tf-cover[data-model="y"] .tf-car--y { display: inline; }
+
+.tf-spec {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.88rem;
+}
+
+.tf-spec li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px solid var(--tf-line);
+}
+
+.tf-spec li span:first-child {
+  color: var(--tf-muted);
+}
+
+.tf-spec li span:last-child {
+  text-align: right;
+}
+
+.tf-legend {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 1rem;
+  font-size: 0.82rem;
+}
+
+.tf-legend button {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.5rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: none;
+  color: var(--tf-muted);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.tf-legend button:hover,
+.tf-legend button:focus-visible {
+  border-color: var(--tf-line);
+  color: var(--tf-ink);
+  outline: none;
+}
+
+.tf-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.tf-js .tf-specs [data-spec] { display: none; }
+.tf-js .tf-specs [data-spec].is-active { display: block; }
+
+.tf-specs h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+/* ---------- 2. Driving stack ---------- */
+.tf-stack {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.tf-lane {
+  padding: 1rem;
+  border: 1px solid var(--tf-line);
+  border-radius: 14px;
+  background: var(--tf-panel);
+}
+
+.tf-lane h4 {
+  margin: 0 0 0.75rem;
+  font-size: 0.95rem;
+}
+
+.tf-flow {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  overflow-x: auto;
+}
+
+.tf-node {
+  flex: 1 1 0;
+  min-width: 124px;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid var(--tf-line);
+  border-radius: 10px;
+  background: #121821;
+  font-size: 0.8rem;
+}
+
+.tf-node strong {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: var(--tf-ink);
+  font-size: 0.85rem;
+}
+
+.tf-node span {
+  color: var(--tf-muted);
+}
+
+.tf-node--rule { border-color: rgba(255, 181, 71, 0.45); }
+.tf-node--net { border-color: rgba(62, 155, 255, 0.55); }
+.tf-node--big {
+  flex-grow: 3;
+  border-color: rgba(62, 155, 255, 0.7);
+  background: linear-gradient(90deg, rgba(62, 155, 255, 0.18), rgba(34, 211, 166, 0.14));
+}
+
+.tf-wire {
+  position: relative;
+  flex: 0 0 34px;
+  align-self: center;
+  height: 2px;
+  background: var(--tf-line);
+  overflow: hidden;
+}
+
+.tf-wire::after {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: -8px;
+  width: 8px;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--tf-accent-2);
+  animation: tf-pulse 1.6s linear infinite;
+}
+
+@keyframes tf-pulse {
+  to { transform: translateX(46px); }
+}
+
+/* ---------- 3. Network view ---------- */
+.tf-scene svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #0b0f14;
+}
+
+.tf-net {
+  opacity: 0;
+  transition: opacity 0.45s var(--tf-ease);
+}
+
+.tf-scene[data-view="net"] .tf-net { opacity: 1; }
+.tf-scene[data-view="net"] .tf-photo { opacity: 0.35; }
+.tf-photo { transition: opacity 0.45s var(--tf-ease); }
+
+.tf-mover-a { animation: tf-drive-a 9s linear infinite; }
+.tf-mover-b { animation: tf-drive-b 11s linear infinite; }
+.tf-walker { animation: tf-walk 7s ease-in-out infinite alternate; }
+
+@keyframes tf-drive-a {
+  from { transform: translateY(-120px); }
+  to { transform: translateY(520px); }
+}
+
+@keyframes tf-drive-b {
+  from { transform: translateY(80px); }
+  to { transform: translateY(-260px); }
+}
+
+@keyframes tf-walk {
+  from { transform: translateX(0); }
+  to { transform: translateX(46px); }
+}
+
+.tf-light-r { animation: tf-light-r 8s steps(1) infinite; }
+.tf-light-g { animation: tf-light-g 8s steps(1) infinite; }
+
+@keyframes tf-light-r {
+  0% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+@keyframes tf-light-g {
+  0% { opacity: 0.15; }
+  50% { opacity: 1; }
+}
+
+.tf-path {
+  stroke-dasharray: 8 6;
+  animation: tf-dash 1.2s linear infinite;
+}
+
+@keyframes tf-dash {
+  to { stroke-dashoffset: -28; }
+}
+
+.tf-tags {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.9rem;
+  font-size: 0.8rem;
+}
+
+.tf-tags div {
+  padding: 0.55rem 0.7rem;
+  border-left: 3px solid var(--tf-accent);
+  border-radius: 6px;
+  background: var(--tf-panel);
+  color: var(--tf-muted);
+}
+
+.tf-tags b {
+  display: block;
+  color: var(--tf-ink);
+}
+
+/* ---------- 4. SAE levels ---------- */
+.tf-levels {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin: 1rem 0;
+}
+
+.tf-level {
+  position: relative;
+  padding: 0.7rem 0.3rem;
+  border: 1px solid var(--tf-line);
+  border-radius: 10px;
+  background: var(--tf-panel);
+  color: var(--tf-muted);
+  font: inherit;
+  font-size: 0.78rem;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s var(--tf-ease);
+}
+
+.tf-level b {
+  display: block;
+  color: var(--tf-ink);
+  font-size: 1.3rem;
+}
+
+.tf-level[data-human="true"] { border-bottom: 3px solid var(--tf-warn); }
+.tf-level[data-human="false"] { border-bottom: 3px solid var(--tf-accent-2); }
+
+.tf-level[aria-selected="true"] {
+  border-color: var(--tf-accent);
+  background: rgba(62, 155, 255, 0.16);
+  transform: translateY(-3px);
+}
+
+.tf-level--here::after {
+  content: "FSD";
+  position: absolute;
+  top: -0.6rem;
+  left: 50%;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  background: var(--tf-accent);
+  color: #fff;
+  font-size: 0.6rem;
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+
+.tf-level-panel {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--tf-line);
+  border-radius: 12px;
+  background: var(--tf-panel);
+  font-size: 0.9rem;
+}
+
+.tf-level-panel h4 {
+  margin: 0 0 0.3rem;
+}
+
+.tf-level-panel p {
+  margin: 0;
+  color: var(--tf-muted);
+}
+
+.tf-level-panel + .tf-level-panel {
+  margin-top: 0.5rem;
+}
+
+.tf-js .tf-level-panel { display: none; }
+.tf-js .tf-level-panel.is-active { display: block; }
+
+.tf-who {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.6rem;
+  font-size: 0.78rem;
+  color: var(--tf-muted);
+}
+
+.tf-who span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 3px;
+  margin-right: 0.35rem;
+  vertical-align: middle;
+}
+
+.tf-who .h::before { background: var(--tf-warn); }
+.tf-who .m::before { background: var(--tf-accent-2); }
+
+@media (max-width: 760px) {
+  .tf { padding: 1rem; }
+  .tf-cover { grid-template-columns: 1fr; }
+  .tf-flow { flex-direction: column; }
+  .tf-wire { flex-basis: 22px; width: 2px; height: 22px; }
+  .tf-wire::after { animation: none; }
+  .tf-levels { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0.9rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tf *,
+  .tf *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
