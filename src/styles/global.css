@@ -576,6 +576,44 @@
     border-radius: 8px;
     max-width: 100%;
   }
+
+  .article-prose :where(table) {
+    width: 100%;
+    margin-top: 1.6rem;
+    margin-bottom: 1.6rem;
+    border-collapse: collapse;
+    color: var(--on-surface);
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+
+  .article-prose :where(th, td) {
+    border: 1px solid var(--outline-variant);
+    padding: 0.65rem 0.85rem;
+    vertical-align: top;
+  }
+
+  .article-prose :where(th) {
+    background: var(--surface-container);
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .article-prose :where(tbody tr:nth-child(even)) {
+    background: var(--surface-bright);
+  }
+
+  /* Narrow screens: scroll the table itself instead of squeezing columns or widening the page. */
+  @media (max-width: 720px) {
+    .article-prose :where(table) {
+      display: block;
+      overflow-x: auto;
+    }
+
+    .article-prose :where(th, td) {
+      min-width: 9rem;
+    }
+  }
 }
 
 /* Keyframe animations */
