@@ -24,6 +24,7 @@
   /* Text Colors */
   --on-surface: #171717;
   --on-surface-variant: #52525B;
+  --on-surface-prose: #27272A;
   
   /* Primary - Indigo */
   --primary: #2563EB;
@@ -199,6 +200,7 @@
     text-decoration-thickness: 2px;
     text-underline-offset: 4px;
     color: var(--primary);
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     transition: color var(--duration-fast) var(--ease-out), text-decoration-color var(--duration-fast) var(--ease-out);
   }
 
@@ -575,7 +577,7 @@
   .architecture-diagram .diagram-flow { color: #d7d9e3; }
 
   .article-prose :where(p, li) {
-    color: #27272a;
+    color: var(--on-surface-prose);
     font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
     line-height: 1.75;
   }
