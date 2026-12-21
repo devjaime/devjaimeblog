@@ -1,4 +1,5 @@
 import { loadArticles } from "./contentLoaders";
+import { hasMarkdownVersion, markdownVersionPath } from "./markdownVersion";
 import type { ArticleFrontmatter } from "./types";
 import { GLOBAL } from "./variables";
 
@@ -11,20 +12,22 @@ const cleanText = (value: string | undefined) =>
     .replace(/([\\[\]])/g, "\\$1")
     .trim();
 
-const articleUrl = (path: string) =>
-  new URL(path, `${SITE_URL}/`).toString().replace(/\(/g, "%28").replace(/\)/g, "%29");
+// llms.txt v2.1: site links are relative and resolve against the `Base URL:` line.
+const relativeUrl = (path: string) =>
+  new URL(path, `${SITE_URL}/`).pathname.replace(/^\//, "").replace(/\(/g, "%28").replace(/\)/g, "%29") || "./";
 
+// Articles link to their Markdown version (llms.txt v2), served at `<page>.md`.
 const articleLine = (article: ArticleFrontmatter) =>
-  `- [${cleanText(article.title)}](${articleUrl(article.filename)}): ${cleanText(article.description)}`;
+  `- [${cleanText(article.title)}](${relativeUrl(markdownVersionPath(article.filename))}): ${cleanText(article.description)}`;
 
-const articleSection = (title: string, articles: ArticleFrontmatter[]) => {
+const articleSection = (title: string, summary: string, articles: ArticleFrontmatter[]) => {
   if (articles.length === 0) return "";
-  return [`## ${title}`, "", ...articles.map(articleLine), ""].join("\n");
+  return [`## ${title}`, "", summary, "", ...articles.map(articleLine), ""].join("\n");
 };
 
 export async function generateLlmsTxt() {
   const articles = (await loadArticles()).filter(
-    (article) => article.draft !== true && article.reviewStatus !== "draft" && article.title && article.filename,
+    (article) => hasMarkdownVersion(article) && article.title && article.filename,
   );
 
   const spanishEditorial = articles.filter(
@@ -38,22 +41,37 @@ export async function generateLlmsTxt() {
   const navigation = [
     "## Navegación principal",
     "",
-    `- [Inicio](${SITE_URL}/): Perfil profesional y contenido destacado.`,
-    `- [Blog](${SITE_URL}/blog): Índice web de artículos en español.`,
-    `- [Blog en inglés](${SITE_URL}/en/blog): Índice web de artículos en inglés.`,
-    `- [Proyectos](${SITE_URL}/projects): Proyectos de software e inteligencia artificial.`,
-    `- [Acerca de](${SITE_URL}/about): Información sobre el autor.`,
-    `- [Sitemap](${SITE_URL}/sitemap-index.xml): Mapa XML generado durante el build.`,
+    "Páginas HTML del sitio, útiles para entender su estructura.",
+    "",
+    `- [Inicio](${relativeUrl("/")}): Perfil profesional y contenido destacado.`,
+    `- [Blog](${relativeUrl("/blog")}): Índice web de artículos en español.`,
+    `- [Blog en inglés](${relativeUrl("/en/blog")}): Índice web de artículos en inglés.`,
+    `- [Proyectos](${relativeUrl("/projects")}): Proyectos de software e inteligencia artificial.`,
+    `- [Acerca de](${relativeUrl("/about")}): Información sobre el autor.`,
+    `- [Sitemap](${relativeUrl("/sitemap-index.xml")}): Mapa XML generado durante el build.`,
   ].join("\n");
 
   return [
     "# Jaime Hernández — Blog de ingeniería de software e inteligencia artificial",
     "> Artículos técnicos en español e inglés sobre agentes de IA, LLM, RAG, backend, microservicios, cloud y arquitectura de software.",
-    "Autor: Jaime Hernández (devjaime), ingeniero de software en Chile. Los enlaces siguientes apuntan a las URLs canónicas de los artículos publicados.",
+    `Base URL: ${SITE_URL}/`,
+    "Autor: Jaime Hernández (devjaime), ingeniero de software en Chile. Cada artículo enlaza a su versión en Markdown; la página HTML canónica está en la misma URL sin la extensión `.md`.",
     navigation,
-    articleSection("Artículos editoriales en español", spanishEditorial),
-    articleSection("Editorial articles in English", englishEditorial),
-    articleSection("Contenido automatizado y reportes", agenticEntries),
+    articleSection(
+      "Artículos editoriales en español",
+      "Artículos escritos y revisados por el autor, del más reciente al más antiguo.",
+      spanishEditorial,
+    ),
+    articleSection(
+      "Editorial articles in English",
+      "Articles written and reviewed by the author, newest first.",
+      englishEditorial,
+    ),
+    articleSection(
+      "Contenido automatizado y reportes",
+      "Notas breves y reportes generados de forma automatizada, separados del contenido editorial.",
+      agenticEntries,
+    ),
   ]
     .filter(Boolean)
     .join("\n\n")

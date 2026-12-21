@@ -16,6 +16,8 @@ export interface Props {
   tags?: string[];
   noindex?: boolean;
   lang?: Locale;
+  /** Path of this page's Markdown version, advertised per llms.txt v2. */
+  markdownPath?: string;
 }
 
 const {
@@ -30,6 +32,7 @@ const {
   tags = [],
   noindex = false,
   lang = getLocaleFromPath(Astro.url.pathname),
+  markdownPath,
 } = Astro.props;
 
 const canonicalUrl = canonical ? new URL(canonical, Astro.url).href : Astro.url.href;
@@ -93,6 +96,8 @@ const structuredData = {
     <link rel="alternate" hreflang="es" href={alternateEs} />
     <link rel="alternate" hreflang="en" href={alternateEn} />
     <link rel="alternate" hreflang="x-default" href={alternateEs} />
+    {markdownPath && <link rel="alternate" type="text/markdown" href={markdownPath} />}
+    <link rel="describedby" type="text/plain" href="/llms.txt" />
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content={type} />

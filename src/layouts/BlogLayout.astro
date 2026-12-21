@@ -5,6 +5,7 @@ import type { ArticleFrontmatter } from "../lib/types";
 import { getMarkdownBodyTextLength, processArticleDate } from "../lib/utils";
 import { editorialLabels, formatEditorialSource, normalizeEditorial, visibleOperationalMetrics } from "../lib/editorial";
 import { GLOBAL } from "../lib/variables";
+import { hasMarkdownVersion, markdownVersionPath } from "../lib/markdownVersion";
 import type { MarkdownLayoutProps } from "astro";
 import Prose from "../components/Prose.astro";
 import Layout from "./Layout.astro";
@@ -26,6 +27,7 @@ const sourceUrl = new URL(Astro.url.pathname, GLOBAL.rootUrl).href;
 const sourceLabel = formatEditorialSource(frontmatter.source, lang);
 const reviewLabel = frontmatter.reviewStatus ? editorialLabels[lang][frontmatter.reviewStatus] : undefined;
 const visibleMetrics = visibleOperationalMetrics(frontmatter.metrics);
+const markdownPath = hasMarkdownVersion(frontmatter) ? markdownVersionPath(Astro.url.pathname) : undefined;
 ---
 
 <Layout
@@ -37,6 +39,7 @@ const visibleMetrics = visibleOperationalMetrics(frontmatter.metrics);
   modifiedTime={frontmatter.timestamp}
   tags={frontmatter.tags}
   lang={lang}
+  markdownPath={markdownPath}
 >
   <Section class="pt-8">
     <header class="article-header">
