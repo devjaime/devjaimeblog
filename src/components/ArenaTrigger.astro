@@ -183,6 +183,9 @@ const hint = lang === "en" ? "Up for a game?" : "¿Te quedás a jugar?";
           },
         });
       } catch (error) {
+        // Keep the page usable: hide the button for good on browsers that
+        // cannot run the game (for example, WebGL disabled).
+        button.hidden = true;
         console.error("The arena failed to load", error);
       } finally {
         button.removeAttribute("aria-busy");

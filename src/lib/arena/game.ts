@@ -32,13 +32,23 @@ const toThree = (p: Vec3) => new THREE.Vector3(p.x, p.y, p.z);
 
 export function startArena({ lang, onExit }: ArenaOptions): void {
   const copy = copyFor(lang);
+  // Create the parts that can fail (no WebGL, no Web Audio) before touching
+  // the page, so a failure leaves the article exactly as it was.
+  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  let audio: ReturnType<typeof createAudio>;
+  try {
+    audio = createAudio();
+  } catch (error) {
+    renderer.dispose();
+    throw error;
+  }
+
   const container = document.createElement("div");
   container.className = "arena-root";
   document.body.append(container);
   const previousOverflow = document.documentElement.style.overflow;
   document.documentElement.style.overflow = "hidden";
 
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.shadowMap.enabled = true;
@@ -57,7 +67,6 @@ export function startArena({ lang, onExit }: ArenaOptions): void {
   const gun = viewmodel();
   camera.add(gun.group);
   const tracers = tracerPool(scene);
-  const audio = createAudio();
 
   type State = "start" | "playing" | "paused" | "ended";
   let state: State = "start";
