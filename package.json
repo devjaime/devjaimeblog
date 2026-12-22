@@ -6,7 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "check": "astro check",
-    "validate": "npm run check && npm run build",
+    "test": "node --test \"src/lib/**/*.test.ts\"",
+    "validate": "npm run check && npm test && npm run build",
     "preview": "astro preview",
     "astro": "astro"
   },
@@ -19,11 +20,13 @@
     "astro": "^7.5.2",
     "autoprefixer": "^10.4.21",
     "postcss": "^8.5.3",
-    "tailwindcss": "^3.4.0"
+    "tailwindcss": "^3.4.0",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "@types/node": "^22.13.5",
+    "@types/three": "^0.188.0",
     "typescript": "^6.0.3"
   }
 }
