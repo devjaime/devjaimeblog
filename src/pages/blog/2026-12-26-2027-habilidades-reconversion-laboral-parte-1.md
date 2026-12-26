@@ -145,7 +145,7 @@ Es gratis, no pide registro ni correo, y las respuestas se procesan en la págin
 
 También quiero ser claro con los límites. **Vocari es un prototipo funcional, no una bolsa de trabajo.** El plan usa reglas transparentes, no es un test psicológico y no garantiza contratación ni sueldo. No reemplaza a un orientador, a un curso ni a una política pública.
 
-Leer el informe me dejó además una tarea. Si 44% de los roles vecinos también cae, "pasar a un rol cercano" puede ser un mal consejo cuando el vecino tiene el mismo problema. Una herramienta de reconversión debería **advertir cuando el destino elegido también se está achicando**. Vocari compara proyecciones de carreras universitarias, pero Mi siguiente etapa todavía no da esa alerta. Es la mejora que más me interesa explorar.
+Leer el informe me dejó además una tarea. Si 44% de los roles vecinos también cae, "pasar a un rol cercano" puede ser un mal consejo cuando el vecino tiene el mismo problema. Una herramienta de reconversión debería **advertir cuando el destino elegido también se está achicando**. Por eso agregué esa alerta a Mi siguiente etapa: si el rol que quieres explorar coincide con uno de los 19 roles en caída que tomé del informe, te avisa y suma a tu plan la tarea de compararlo con otra área. Tiene límites: la lista es parcial, las proyecciones son globales y no de Chile, y que un rol no aparezca no significa que esté creciendo.
 
 ## Un ejercicio para antes de que parta enero
 
@@ -158,7 +158,7 @@ Si crees que tu trabajo va a cambiar, no empieces por elegir un curso. Prueba es
 5. **Define tu piso de ingresos y tus horas reales.** Un plan que ignora el arriendo o el cuidado de tu familia dura dos semanas.
 6. **Recién ahora elige la capacitación.** En Chile, revisa la oferta vigente de SENCE y, si tienes experiencia sin título, la certificación de competencias de ChileValora.
 
-Los pasos 1, 2, 4 y 5 puedes ordenarlos en Mi siguiente etapa. El 3 todavía requiere investigar por tu cuenta.
+Los pasos 1, 2, 4 y 5 puedes ordenarlos en Mi siguiente etapa. Para el 3, la herramienta te avisa si el destino está en su lista de roles en caída; el resto todavía requiere investigar por tu cuenta.
 
 ## Conclusiones
 
