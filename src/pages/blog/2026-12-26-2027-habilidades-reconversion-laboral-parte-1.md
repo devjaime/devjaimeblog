@@ -172,7 +172,7 @@ Los pasos 1, 2, 4 y 5 puedes ordenarlos en Mi siguiente etapa. Para el 3, la her
 
 **Las proyecciones son expectativas.** El informe recoge lo que esperan más de 1.500 empleadores, no lo que ya ocurrió. Úsalo para hacer mejores preguntas, no para decidir tu vida con un porcentaje.
 
-En la segunda parte quiero revisar las habilidades que el podcast dejó pendientes, como el pensamiento analítico, la adaptabilidad, el aprendizaje continuo y los sistemas autónomos, y cómo se practican sin volver a la universidad.
+En la [segunda parte](/blog/2026-12-31-2027-habilidades-reconversion-laboral-parte-2) reviso las habilidades que el podcast dejó pendientes, como el pensamiento analítico, la adaptabilidad, el aprendizaje continuo y los sistemas autónomos, y cómo se practican sin volver a la universidad.
 
 Mientras tanto, si estás pensando en un cambio, prueba [Mi siguiente etapa](https://app.vocari.cl/mi-siguiente-etapa) y cuéntame qué le faltó. Esa respuesta me sirve más que cualquier proyección.
 
